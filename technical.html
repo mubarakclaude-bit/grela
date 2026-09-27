@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Technical Profile — GRELA</title>
+  <meta name="description" content="GRELA technical profile: engineering and design approach, quality assurance, water quality and climate design, international capacity, irrigation system types and additional landscape services." />
+  <meta name="theme-color" content="#263828" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="page-tech">
+  <div class="veil" aria-hidden="true"><div class="veil-logo" data-logo></div></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-on="dark">
+    <a class="brand" href="/" data-transition aria-label="GRELA — home"><span data-logo></span></a>
+    <nav class="main-nav" aria-label="Primary">
+      <a href="/#about" data-transition>About</a>
+      <a href="/#process" data-transition>Process</a>
+      <a href="/#sectors" data-transition>Sectors</a>
+      <a href="/#projects" data-transition>Projects</a>
+      <a href="/technical.html" aria-current="page">Technical</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-gold btn-sm" href="/#quote" data-transition data-magnetic>Get a Quote</a>
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
+    </div>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <a href="/" data-transition><i>00</i>Home</a>
+    <a href="#engineering"><i>01</i>Engineering</a>
+    <a href="#qa"><i>02</i>Quality</a>
+    <a href="#water"><i>03</i>Water &amp; Climate</a>
+    <a href="#international"><i>04</i>International</a>
+    <a href="#team"><i>05</i>Team</a>
+    <a href="#systems"><i>06</i>Systems</a>
+    <a href="#services"><i>07</i>Services</a>
+    <a href="/#quote" data-transition class="mobile-cta">Get a Quote →</a>
+  </nav>
+
+  <canvas class="terrain-canvas" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <section class="tech-hero" data-theme="dark">
+      <div class="container">
+        <p class="eyebrow"><span class="pulse"></span>GRELA · Technical Profile</p>
+        <h1 class="tech-title" data-split-reveal>Engineering <em>behind</em> every drop.</h1>
+        <div class="tech-hero-foot">
+          <nav class="tech-index" aria-label="Sections">
+            <a href="#engineering"><i>01</i>Engineering &amp; Design</a>
+            <a href="#qa"><i>02</i>Quality Assurance</a>
+            <a href="#water"><i>03</i>Water Quality &amp; Climate</a>
+            <a href="#international"><i>04</i>International Capacity</a>
+            <a href="#team"><i>05</i>Team &amp; Qualifications</a>
+            <a href="#systems"><i>06</i>Irrigation Systems</a>
+            <a href="#services"><i>07</i>Landscape Services</a>
+            <a href="#download"><i>↓</i>Download PDF</a>
+          </nav>
+          <div class="tech-hero-actions">
+            <button class="btn btn-gold" data-print data-magnetic>Download PDF <span class="btn-arrow">↓</span></button>
+            <a class="btn btn-ghost" href="/#quote" data-transition data-magnetic="0.2">Get a Quote <span class="btn-arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tech-body" data-theme="light">
+      <div class="container tech-layout">
+        <aside class="toc" aria-label="On this page">
+          <ol>
+            <li><a href="#engineering"><i>01</i>Engineering &amp; Design</a></li>
+            <li><a href="#qa"><i>02</i>Quality Assurance</a></li>
+            <li><a href="#water"><i>03</i>Water &amp; Climate</a></li>
+            <li><a href="#international"><i>04</i>International</a></li>
+            <li><a href="#team"><i>05</i>Team</a></li>
+            <li><a href="#systems"><i>06</i>Irrigation Systems</a></li>
+            <li><a href="#services"><i>07</i>Landscape Services</a></li>
+          </ol>
+          <button class="btn btn-dark btn-sm toc-dl" data-print>Download PDF ↓</button>
+        </aside>
+
+        <div class="tech-content">
+          <!-- 01 -->
+          <section class="tsec" id="engineering">
+            <div class="tsec-head">
+              <p class="eyebrow"><span class="idx">01</span> Engineering &amp; Design Approach</p>
+              <h2 class="h2" data-split-reveal>Designed by calculation, not by rule of thumb.</h2>
+            </div>
+            <ul class="spec-list">
+              <li data-reveal><i>1.1</i><span>Advanced design software support, including <b>IRRICAD</b>.</span></li>
+              <li data-reveal><i>1.2</i><span>Hydraulic calculations through software, based on the <b>Hazen–Williams formula</b> for head loss and velocity checks across the pipe network.</span></li>
+              <li data-reveal><i>1.3</i><span><b>Zoning</b> as per water requirement and hydraulic feasibility.</span></li>
+              <li data-reveal><i>1.4</i><span><b>Pump and pipe sizing</b> as per zone / station.</span></li>
+            </ul>
+            <div class="chips" data-reveal>
+              <span class="chips-k">Deliverables</span>
+              <span class="chip">Site reports</span><span class="chip">Drawings</span><span class="chip">BOQs</span>
+            </div>
+
+            <!-- live Hazen–Williams check -->
+            <div class="calc" data-reveal>
+              <div class="calc-in">
+                <p class="eyebrow">Live hydraulic check</p>
+                <h3>Hazen–Williams pipe calculator</h3>
+                <p class="calc-sub">The same relationship our design software applies across every pipe segment. Adjust the segment and watch head loss and velocity respond.</p>
+                <div class="formula" aria-label="Hazen-Williams formula">h<sub>f</sub> = 10.67 · L · Q<sup>1.852</sup> / (C<sup>1.852</sup> · D<sup>4.87</sup>)</div>
+                <div class="slider">
+                  <div class="slider-top"><label for="hw-q">Flow rate, Q</label><output data-out="q">12.0 m³/h</output></div>
+                  <input type="range" id="hw-q" min="0.5" max="120" step="0.5" value="12" />
+                </div>
+                <div class="slider">
+                  <div class="slider-top"><label for="hw-d">Internal diameter, D</label><output data-out="d">50 mm</output></div>
+                  <input type="range" id="hw-d" min="16" max="250" step="1" value="50" />
+                </div>
+                <div class="slider">
+                  <div class="slider-top"><label for="hw-l">Pipe length, L</label><output data-out="l">100 m</output></div>
+                  <input type="range" id="hw-l" min="5" max="1000" step="5" value="100" />
+                </div>
+                <div class="slider">
+                  <div class="slider-top"><label for="hw-c">Pipe material (C factor)</label><output data-out="c">C = 150</output></div>
+                  <select id="hw-c">
+                    <option value="150" selected>PVC / uPVC — C 150</option>
+                    <option value="140">HDPE / PE — C 140</option>
+                    <option value="140">Stainless steel — C 140</option>
+                    <option value="120">Mild steel (new) — C 120</option>
+                    <option value="100">Galvanised iron (aged) — C 100</option>
+                  </select>
+                </div>
+              </div>
+              <div class="calc-out">
+                <div class="pipe-viz"><canvas data-pipe-viz aria-hidden="true"></canvas></div>
+                <div class="readouts">
+                  <div class="readout"><span class="rk">Velocity</span><span class="rv" data-r="v">0.00<small>m/s</small></span></div>
+                  <div class="readout"><span class="rk">Head loss</span><span class="rv" data-r="hf">0.00<small>m</small></span></div>
+                  <div class="readout"><span class="rk">Per 100 m</span><span class="rv" data-r="hf100">0.00<small>m</small></span></div>
+                  <div class="readout"><span class="rk">Pressure drop</span><span class="rv" data-r="bar">0.00<small>bar</small></span></div>
+                </div>
+                <div class="verdict" data-verdict aria-live="polite"><i></i><span>—</span></div>
+                <p class="calc-note">Indicative only. Velocity guidance uses a common design limit of ~1.5 m/s for irrigation mains; final sizing is carried out per project in design software.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02 -->
+          <section class="tsec" id="qa">
+            <div class="tsec-head">
+              <p class="eyebrow"><span class="idx">02</span> Quality Assurance</p>
+              <h2 class="h2" data-split-reveal>Every line tested before it’s trusted.</h2>
+            </div>
+            <div class="qa-grid">
+              <article class="qa-card" data-reveal>
+                <h3><svg class="qa-check" viewBox="0 0 30 30" data-draw><circle cx="15" cy="15" r="13"/><path d="M9 15.5l4 4 8-9"/></svg>QA/QC process</h3>
+                <p>Pressure testing, flow meter testing and related field checks across the installed network.</p>
+                <div class="qa-tags"><span>Pressure test</span><span>Flow meter test</span><span>Field checks</span></div>
+              </article>
+              <article class="qa-card" data-reveal>
+                <h3><svg class="qa-check" viewBox="0 0 30 30" data-draw><circle cx="15" cy="15" r="13"/><path d="M9 15.5l4 4 8-9"/></svg>Site &amp; installation inspection</h3>
+                <p>Inspection of soil and water quality, installed pipelines, electrical circuits and irrigation points.</p>
+                <div class="qa-tags"><span>Soil</span><span>Water</span><span>Pipelines</span><span>Electrical</span><span>Irrigation points</span></div>
+              </article>
+              <article class="qa-card" data-reveal>
+                <h3><svg class="qa-check" viewBox="0 0 30 30" data-draw><circle cx="15" cy="15" r="13"/><path d="M9 15.5l4 4 8-9"/></svg>Material inspection</h3>
+                <p>Wall thickness / gauge and pressure rating on PVC pipes (as per ASTM standards) and on MS / SS components.</p>
+                <div class="qa-tags"><span>ASTM</span><span>PVC</span><span>MS</span><span>SS</span></div>
+              </article>
+              <article class="qa-card" data-reveal>
+                <h3><svg class="qa-check" viewBox="0 0 30 30" data-draw><circle cx="15" cy="15" r="13"/><path d="M9 15.5l4 4 8-9"/></svg>Testing &amp; commissioning</h3>
+                <p>Systems are tested and commissioned before handover, so performance is verified — not assumed.</p>
+                <div class="qa-tags"><span>Commissioning</span><span>Handover</span></div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 03 -->
+          <section class="tsec" id="water">
+            <div class="tsec-head">
+              <p class="eyebrow"><span class="idx">03</span> Water Quality &amp; Climate Design</p>
+              <h2 class="h2" data-split-reveal>Built for the water you have, and the heat you face.</h2>
+            </div>
+            <div class="train" data-reveal>
+              <div class="train-controls">
+                <div class="seg">
+                  <span class="seg-k">Water source</span>
+                  <div class="seg-opts" data-seg="source">
+                    <button aria-pressed="true" data-v="fresh">Fresh / municipal</button>
+                    <button aria-pressed="false" data-v="saline">Saline / brackish</button>
+                    <button aria-pressed="false" data-v="tse">Treated effluent (TSE)</button>
+                  </div>
+                </div>
+                <div class="seg">
+                  <span class="seg-k">Climate</span>
+                  <div class="seg-opts" data-seg="climate">
+                    <button aria-pressed="false" data-v="temperate">Temperate</button>
+                    <button aria-pressed="true" data-v="hot">Hot / arid</button>
+                  </div>
+                </div>
+              </div>
+              <div class="train-flow">
+                <div class="tnode" data-node="source"><svg viewBox="0 0 40 40"><path d="M20 4s-11 13-11 20a11 11 0 0022 0C31 17 20 4 20 4z"/></svg><h4 data-src-name>Source</h4><p data-src-desc>Water source assessed during site visit.</p></div>
+                <span class="tlink"></span>
+                <div class="tnode" data-node="filter"><svg viewBox="0 0 40 40"><path d="M5 8h30L23 22v12l-6-3v-9z"/></svg><h4>Filtration</h4><p>Sediment and debris control.</p></div>
+                <span class="tlink"></span>
+                <div class="tnode" data-node="ro"><svg viewBox="0 0 40 40"><rect x="6" y="12" width="28" height="16" rx="8"/><path d="M12 20h16M20 6v6M20 28v6"/></svg><h4>Reverse osmosis</h4><p>Salinity management where source quality requires it.</p></div>
+                <span class="tlink"></span>
+                <div class="tnode" data-node="storage"><svg viewBox="0 0 40 40"><path d="M8 10h24v22a3 3 0 01-3 3H11a3 3 0 01-3-3z"/><path d="M8 18c4 2 8 2 12 0s8-2 12 0"/></svg><h4>Storage</h4><p>Hot-climate storage solutions.</p></div>
+                <span class="tlink"></span>
+                <div class="tnode" data-node="network"><svg viewBox="0 0 40 40"><path d="M4 20h32M12 20v10M20 20v10M28 20v10M20 8v12"/><circle cx="12" cy="32" r="2"/><circle cx="20" cy="32" r="2"/><circle cx="28" cy="32" r="2"/></svg><h4>Irrigation network</h4><p>Zoned distribution to the field.</p></div>
+              </div>
+              <p class="train-note" data-train-note aria-live="polite"></p>
+            </div>
+            <div class="climate">
+              <article data-reveal><h3>Filtration &amp; salinity</h3><p>Filtration for sediment and debris control; salinity management through RO where water source quality requires it.</p></article>
+              <article data-reveal><h3>Hot-climate management</h3><p>Water management for hot climates, including storage solutions.</p></article>
+              <article data-reveal><h3>TSE compatible</h3><p>Design compatibility with treated effluent (TSE) sources where required, meeting irrigation water quality standards.</p></article>
+            </div>
+          </section>
+
+          <!-- 04 -->
+          <section class="tsec" id="international">
+            <div class="tsec-head">
+              <p class="eyebrow"><span class="idx">04</span> Capacity for International Work</p>
+              <h2 class="h2" data-split-reveal>Mobilised on site. Supported remotely.</h2>
+            </div>
+            <div class="intl">
+              <figure class="intl-map" data-reveal style="margin:0">
+                <svg data-map viewBox="0 0 800 600" role="img" aria-label="Map of India and the Middle East showing GRELA's operating regions"></svg>
+                <figcaption class="map-legend">● Served regions · ◌ Procurement network</figcaption>
+              </figure>
+              <div class="intl-facts">
+                <article class="fact" data-reveal>
+                  <div class="fact-big"><span data-count="15">15</span>+</div>
+                  <p>Years of individual experience in the Saudi Arabia market across our leadership team.</p>
+                </article>
+                <article class="fact" data-reveal>
+                  <h3>Team mobilisation</h3>
+                  <p>On-site mobilisation as per project scope, with remote design and coordination support.</p>
+                </article>
+                <article class="fact" data-reveal>
+                  <h3>Procurement partners</h3>
+                  <p>Partners across the Middle East supporting reliable material sourcing and supply chain continuity.</p>
+                </article>
+              </div>
+            </div>
+          </section>
+
+          <!-- 05 -->
+          <section class="tsec" id="team">
+            <div class="tsec-head">
+              <p class="eyebrow"><span class="idx">05</span> Team &amp; Qualifications</p>
+              <h2 class="h2" data-split-reveal>The people who sign off the design.</h2>
+            </div>
+            <!-- TEAM: replace placeholders with key technicians, their roles and credentials. Add a photo with <img> inside .member-ph. -->
+            <div class="team-grid">
+              <article class="member" data-reveal><div class="member-ph" data-topo="201"><span class="initials">—</span></div><div class="member-body"><h3>Name</h3><p>Role / Title</p><span class="creds">Credentials · Years</span></div></article>
+              <article class="member" data-reveal><div class="member-ph" data-topo="202"><span class="initials">—</span></div><div class="member-body"><h3>Name</h3><p>Role / Title</p><span class="creds">Credentials · Years</span></div></article>
+              <article class="member" data-reveal><div class="member-ph" data-topo="203"><span class="initials">—</span></div><div class="member-body"><h3>Name</h3><p>Role / Title</p><span class="creds">Credentials · Years</span></div></article>
+              <article class="member" data-reveal><div class="member-ph" data-topo="204"><span class="initials">—</span></div><div class="member-body"><h3>Name</h3><p>Role / Title</p><span class="creds">Credentials · Years</span></div></article>
+            </div>
+          </section>
+
+          <!-- 06 -->
+          <section class="tsec" id="systems">
+            <div class="tsec-head">
+              <p class="eyebrow"><span class="idx">06</span> Types of Irrigation Systems</p>
+              <h2 class="h2" data-split-reveal>The right system for every root zone.</h2>
+            </div>
+            <div class="systems">
+              <div class="sys-tabs" role="tablist" aria-label="Irrigation systems">
+                <button class="sys-tab" role="tab" aria-selected="true" aria-controls="sys-0" id="tab-0"><i>6.1</i><b>Sprinkler irrigation</b></button>
+                <button class="sys-tab" role="tab" aria-selected="false" aria-controls="sys-1" id="tab-1"><i>6.2</i><b>Micro irrigation</b></button>
+                <button class="sys-tab" role="tab" aria-selected="false" aria-controls="sys-2" id="tab-2"><i>6.3</i><b>Humidity control</b></button>
+                <button class="sys-tab" role="tab" aria-selected="false" aria-controls="sys-3" id="tab-3"><i>6.4</i><b>Sub-surface irrigation</b></button>
+                <button class="sys-tab" role="tab" aria-selected="false" aria-controls="sys-4" id="tab-4"><i>6.5</i><b>Integrated irrigation &amp; drainage</b></button>
+              </div>
+              <div class="sys-stage">
+                <!-- Sprinkler -->
+                <div class="sys-panel is-active" role="tabpanel" id="sys-0" aria-labelledby="tab-0">
+                  <svg class="sys-illo" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                    <rect class="il-soil" x="0" y="220" width="600" height="80"/>
+                    <path class="il-line" d="M0 220h600"/>
+                    <path class="il-pipe" d="M60 262H540"/>
+                    <path class="il-pipe" d="M170 262v-40M430 262v-40" style="stroke-width:4"/>
+                    <rect x="162" y="206" width="16" height="16" rx="3" fill="#d4c48a"/>
+                    <rect x="422" y="206" width="16" height="16" rx="3" fill="#d4c48a"/>
+                    <path class="il-spray" d="M170 206C150 110 70 120 40 214"/><path class="il-spray" d="M170 206C160 130 110 130 96 214"/>
+                    <path class="il-spray" d="M170 206C190 110 270 120 300 214"/><path class="il-spray" d="M170 206C180 130 230 130 244 214"/>
+                    <path class="il-spray" d="M430 206C410 110 330 120 300 214"/><path class="il-spray" d="M430 206C420 130 370 130 356 214"/>
+                    <path class="il-spray" d="M430 206C450 110 530 120 560 214"/><path class="il-spray" d="M430 206C440 130 490 130 504 214"/>
+                    <g class="il-plant"><path d="M60 220v-10M64 220v-8M300 220v-12M296 220v-9M540 220v-10M236 220v-8M366 220v-8"/></g>
+                    <text class="il-label" x="30" y="40">Head-to-head coverage</text>
+                    <text class="il-label" x="30" y="290">Pressurised lateral</text>
+                  </svg>
+                  <div class="sys-copy"><h3>Sprinkler Irrigation System</h3><p>Distributes water through pressurised dispersal heads, providing uniform coverage.</p></div>
+                </div>
+                <!-- Micro -->
+                <div class="sys-panel" role="tabpanel" id="sys-1" aria-labelledby="tab-1" hidden>
+                  <svg class="sys-illo" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                    <rect class="il-soil" x="0" y="200" width="600" height="100"/>
+                    <path class="il-line" d="M0 200h600"/>
+                    <path class="il-pipe" d="M40 196H560" style="stroke-width:5"/>
+                    <g>
+                      <ellipse class="il-wet" cx="150" cy="238" rx="46" ry="30"/><ellipse class="il-wet" cx="300" cy="238" rx="46" ry="30" style="animation-delay:.6s"/><ellipse class="il-wet" cx="450" cy="238" rx="46" ry="30" style="animation-delay:1.2s"/>
+                    </g>
+                    <g class="il-plant"><path d="M150 196V120M150 150c-20-6-30-20-30-34M150 138c18-4 28-16 30-30M150 170c-14 0-24-8-28-18"/><path d="M300 196V110M300 140c-22-6-32-22-32-36M300 128c20-4 30-18 32-32M300 162c16 0 26-8 30-20"/><path d="M450 196V125M450 155c-20-6-28-18-28-32M450 142c18-4 26-14 28-28"/></g>
+                    <g class="il-root"><path d="M150 204v30M150 214l-16 18M150 214l16 18M300 204v34M300 216l-18 20M300 216l18 20M450 204v30M450 214l-16 18M450 214l16 18"/></g>
+                    <circle class="il-water il-drip" cx="160" cy="200" r="3"/><circle class="il-water il-drip" cx="310" cy="200" r="3" style="animation-delay:.5s"/><circle class="il-water il-drip" cx="460" cy="200" r="3" style="animation-delay:1s"/>
+                    <text class="il-label" x="30" y="40">Root-zone emission</text>
+                    <text class="il-label" x="30" y="290">Wetted bulb</text>
+                  </svg>
+                  <div class="sys-copy"><h3>Micro Irrigation Systems</h3><p>Targets the root zones of plants, maximising efficiency.</p></div>
+                </div>
+                <!-- Humidity -->
+                <div class="sys-panel" role="tabpanel" id="sys-2" aria-labelledby="tab-2" hidden>
+                  <svg class="sys-illo" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                    <rect class="il-soil" x="0" y="250" width="600" height="50"/>
+                    <path class="il-line" d="M80 250V120L300 50L520 120V250" />
+                    <path class="il-line" d="M80 250H520"/>
+                    <path class="il-pipe" d="M110 110H490" style="stroke-width:4"/>
+                    <g fill="#d4c48a"><circle cx="160" cy="114" r="4"/><circle cx="240" cy="114" r="4"/><circle cx="320" cy="114" r="4"/><circle cx="400" cy="114" r="4"/><circle cx="470" cy="114" r="4"/></g>
+                    <g>
+                      <circle class="il-mist il-mistpuff" cx="160" cy="150" r="14"/><circle class="il-mist il-mistpuff" cx="240" cy="150" r="14" style="animation-delay:.6s"/><circle class="il-mist il-mistpuff" cx="320" cy="150" r="14" style="animation-delay:1.2s"/><circle class="il-mist il-mistpuff" cx="400" cy="150" r="14" style="animation-delay:1.8s"/><circle class="il-mist il-mistpuff" cx="470" cy="150" r="14" style="animation-delay:2.4s"/>
+                    </g>
+                    <g class="il-plant"><path d="M140 250v-30M140 232c-10-4-14-12-14-18M140 228c10-2 14-10 16-16M220 250v-34M220 232c-10-4-14-12-14-20M300 250v-30M300 230c10-2 14-10 16-16M380 250v-34M380 234c-10-4-14-12-14-20M460 250v-30M460 230c10-2 14-10 16-16"/></g>
+                    <rect x="120" y="244" width="360" height="6" rx="2" fill="#4a6147"/>
+                    <text class="il-label" x="30" y="40">Micro-climate · RH</text>
+                    <text class="il-label" x="400" y="40">Nursery / greenhouse</text>
+                  </svg>
+                  <div class="sys-copy"><h3>Humidity Control Systems</h3><p>Supports micro-climate management for sensitive crops, nurseries and greenhouses.</p></div>
+                </div>
+                <!-- Subsurface -->
+                <div class="sys-panel" role="tabpanel" id="sys-3" aria-labelledby="tab-3" hidden>
+                  <svg class="sys-illo" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                    <rect class="il-soil" x="0" y="130" width="600" height="170"/>
+                    <path class="il-line" d="M0 130h600"/>
+                    <g class="il-plant" style="stroke-width:3"><path d="M0 130c20-8 20-8 40 0s20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0 20-8 40 0"/></g>
+                    <g><ellipse class="il-wet" cx="120" cy="228" rx="54" ry="40"/><ellipse class="il-wet" cx="300" cy="228" rx="54" ry="40" style="animation-delay:.8s"/><ellipse class="il-wet" cx="480" cy="228" rx="54" ry="40" style="animation-delay:1.6s"/></g>
+                    <path class="il-pipe" d="M20 228H580" style="stroke-width:5"/>
+                    <path class="il-flowdash" d="M20 228H580"/>
+                    <g class="il-root"><path d="M80 134c4 30 10 60 26 96M100 134c0 40 6 70 12 110M150 134c-2 30-6 70-20 100M260 134c4 30 12 60 30 100M300 134c0 40-2 80 4 120M340 134c-6 34-14 64-24 100M440 134c6 30 14 60 30 96M480 134c0 40 6 70 2 110M520 134c-6 30-10 60-24 100"/></g>
+                    <text class="il-label" x="30" y="40">Below-surface delivery</text>
+                    <text class="il-label" x="30" y="290">Deep-root development</text>
+                  </svg>
+                  <div class="sys-copy"><h3>Sub-surface Irrigation Systems</h3><p>Delivers water below the surface to encourage deep root growth.</p></div>
+                </div>
+                <!-- Integrated drainage -->
+                <div class="sys-panel" role="tabpanel" id="sys-4" aria-labelledby="tab-4" hidden>
+                  <svg class="sys-illo" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                    <rect class="il-soil" x="0" y="110" width="600" height="190"/>
+                    <path class="il-line" d="M0 110h600"/>
+                    <path class="il-pipe" d="M30 136H570" style="stroke-width:5"/>
+                    <path class="il-flowdash" d="M30 136H570"/>
+                    <path d="M0 214h600" stroke="#9ec7c9" stroke-dasharray="2 6" opacity=".6"/>
+                    <path class="il-pipe" d="M30 256H540l30 20" style="stroke:#3a4f39;stroke-width:10"/>
+                    <path class="il-flowdash rev" d="M30 256H540l30 20"/>
+                    <g fill="#1f2e22"><circle cx="80" cy="256" r="2"/><circle cx="140" cy="256" r="2"/><circle cx="200" cy="256" r="2"/><circle cx="260" cy="256" r="2"/><circle cx="320" cy="256" r="2"/><circle cx="380" cy="256" r="2"/><circle cx="440" cy="256" r="2"/><circle cx="500" cy="256" r="2"/></g>
+                    <g class="il-plant"><path d="M100 110V70M100 86c-12-4-18-12-18-20M100 80c12-2 18-10 20-18M300 110V60M300 80c-14-4-20-14-20-22M300 74c14-2 20-12 22-20M500 110V70M500 86c-12-4-18-12-18-20M500 80c12-2 18-10 20-18"/></g>
+                    <text class="il-label" x="30" y="40">Supply ⟶</text>
+                    <text class="il-label" x="440" y="206">Water table</text>
+                    <text class="il-label" x="30" y="290">⟵ Drainage to outlet</text>
+                  </svg>
+                  <div class="sys-copy"><h3>Integrated Irrigation &amp; Drainage</h3><p>Manages both the supply and the excess of water, enhancing land stability.</p></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 07 -->
+          <section class="tsec" id="services">
+            <div class="tsec-head">
+              <p class="eyebrow"><span class="idx">07</span> Additional Landscape Services</p>
+              <h2 class="h2" data-split-reveal>Beyond the pipe network.</h2>
+            </div>
+            <div class="extra">
+              <article data-reveal><div data-topo="301" data-topo-levels="24"></div><h3>Water features</h3><p>Enhance landscape aesthetics while providing water management.</p></article>
+              <article data-reveal><div data-topo="302" data-topo-levels="24"></div><h3>Soil management</h3><p>Control soil moisture capacity and improve substrate handling and vegetation establishment.</p></article>
+            </div>
+          </section>
+
+          <section class="tsec" id="download">
+            <div class="dl-band" data-reveal>
+              <div>
+                <h3>Take the technical profile with you.</h3>
+                <p>Download a print-ready PDF version of this page for consultants and project teams.</p>
+              </div>
+              <button class="btn btn-gold" data-print data-magnetic="0.2">Download PDF <span class="btn-arrow">↓</span></button>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" data-theme="dark">
+    <div class="container">
+      <div class="footer-top">
+        <p class="footer-tag">Precision Irrigation; <em>Engineered.</em></p>
+        <a class="btn btn-gold" href="/#quote" data-transition>Get a Quote <span class="btn-arrow">→</span></a>
+      </div>
+      <div class="footer-logo" data-logo></div>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> GRELA</span>
+        <span>Technical Profile</span>
+        <span>India · Middle East</span>
+        <a href="/" data-transition>← Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/js/technical.js"></script>
+</body>
+</html>
