@@ -16,7 +16,7 @@
  * The URL stays the same.
  */
 
-const NOTIFY_EMAIL = 'info@grela.example'; // TODO: your company email. Leave '' to only save to the sheet.
+const NOTIFY_EMAIL = 'sales@grela.in'; // where each enquiry is emailed. Leave '' to only save to the sheet.
 const SHEET_NAME = 'Enquiries';
 const FIELDS = ['name', 'company', 'email', 'phone', 'sector', 'location', 'area', 'message', 'page'];
 const HEADERS = ['Received', 'Name', 'Company', 'Email', 'Phone', 'Sector', 'Location', 'Area', 'Message', 'Page'];

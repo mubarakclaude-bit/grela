@@ -29,7 +29,6 @@ These placeholders are in the HTML:
 
 | Where | What to add |
 |---|---|
-| `src/js/config.js` | The real email and phone number. Every contact link and the quote form use them. |
 | `index.html`, hero comment | An optional cover photo or short video |
 | `index.html`, Sectors | One photo per list item (an `<img>` inside each `.sm-slot`). Hovering a list item shows its photo. |
 | `index.html`, Featured projects and Gallery | Project photos (an `<img>` inside `.project-media` or `.g-item`), names and locations |
