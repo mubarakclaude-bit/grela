@@ -21,9 +21,8 @@ import('./terrain.js').then(({ Terrain, webglAvailable }) => {
 function heroIntro() {
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   if (reduced) return;
-  tl.from('.hero-logo', { clipPath: 'inset(0 100% 0 0)', duration: 1.6, ease: 'expo.inOut' })
-    .from('.hero-eyebrow', { y: 20, opacity: 0, duration: 1 }, '-=0.9')
-    .from('.hero-tagline .line > span', { yPercent: 110, duration: 1.2, stagger: 0.12 }, '-=0.9')
+  tl.from('.hero-eyebrow', { y: 20, opacity: 0, duration: 1 })
+    .from('.hero-title .line > span', { yPercent: 110, duration: 1.4, stagger: 0.14 }, '-=0.7')
     .from('.hero-ctas > *', { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, '-=0.9')
     .from('.hud-cell, .scroll-cue', { y: 16, opacity: 0, duration: 0.8, stagger: 0.06 }, '-=0.8');
 }
@@ -91,8 +90,22 @@ mm.add('(max-width: 899px)', () => {
   return () => { triggers.forEach((t) => t.kill()); fill.kill(); };
 });
 
-/* ---------- sectors: spotlight follows pointer ---------- */
+/* ---------- sectors: list items swap the card's image slot ---------- */
 document.querySelectorAll('.sector').forEach((card) => {
+  const slots = [...card.querySelectorAll('.sm-slot')];
+  const items = [...card.querySelectorAll('.sector-list li')];
+  const caption = card.querySelector('.sm-caption');
+  const show = (i) => {
+    slots.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    items.forEach((li, k) => li.classList.toggle('is-active', k === i));
+    caption.textContent = items[i].textContent.trim();
+  };
+  items.forEach((li, i) => {
+    li.addEventListener('pointerenter', () => show(i));
+    li.addEventListener('focus', () => show(i));
+    li.addEventListener('click', () => show(i));
+  });
+  show(0);
   card.addEventListener('pointermove', (e) => {
     const r = card.getBoundingClientRect();
     card.style.setProperty('--mx', `${e.clientX - r.left}px`);
