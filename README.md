@@ -36,7 +36,13 @@ These placeholders are in the HTML:
 | `index.html`, Testimonials | 2–3 real client quotes or videos |
 | `technical.html`, Team | Key technicians, with roles, credentials and photos |
 
-The quote form opens the visitor's email client with the details already filled in. To collect submissions on a server instead, point the form at a form service such as Formspree or Netlify Forms in `initContact()` in `src/js/core.js`.
+### Quote form → Google Sheet and email (free)
+The quote form can send each enquiry to a Google Sheet and email it to you, with no server or paid service:
+
+1. Follow the setup steps at the top of `scripts/google-sheet-form.gs`. You create a Google Sheet, paste the script and deploy it as a web app.
+2. Paste the web app URL (it ends in `/exec`) into `FORM_ENDPOINT` in `src/js/config.js`, then commit and push.
+
+Until `FORM_ENDPOINT` is set, the form falls back to opening the visitor's email app with the details filled in.
 
 ## Map data
 `src/js/map-data.js` is generated from Natural Earth (via `world-atlas`). To regenerate it, run `node scripts/build-map.mjs`.

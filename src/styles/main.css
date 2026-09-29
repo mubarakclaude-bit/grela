@@ -458,7 +458,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .contact-list span { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
 .contact-list a:hover { color: var(--gold); }
 .contact-list b { font-weight: 500; }
-.qform { display: grid; gap: 14px; grid-template-columns: 1fr; padding: clamp(22px, 3vw, 40px); border-radius: var(--radius-lg); background: var(--green-900); border: 1px solid rgba(212,196,138,.14); }
+.qform { position: relative; display: grid; gap: 14px; grid-template-columns: 1fr; padding: clamp(22px, 3vw, 40px); border-radius: var(--radius-lg); background: var(--green-900); border: 1px solid rgba(212,196,138,.14); }
 @media (min-width: 640px) { .qform { grid-template-columns: 1fr 1fr; } .qform .full { grid-column: 1 / -1; } }
 .field { position: relative; }
 .field input, .field textarea {
@@ -479,7 +479,11 @@ main, .site-footer { position: relative; z-index: 1; }
 .field-radio input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
 .form-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 18px; }
 .form-note { font-size: 13px; color: color-mix(in srgb, var(--sand) 50%, transparent); }
-.qform.is-sent .form-note::before { content: '✓ '; color: var(--gold); }
+.qform[data-state="sent"] .form-note { color: var(--gold); }
+.qform[data-state="sent"] .form-note::before { content: '✓ '; }
+.qform[data-state="error"] .form-note { color: #e8a48a; }
+.qform button:disabled { opacity: .7; cursor: progress; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 
 /* footer */
 .site-footer { background: var(--sand); color: var(--ink); padding: clamp(70px, 9vw, 110px) 0 30px; overflow: hidden; border-top: 1px solid rgba(24,36,27,.1); }
