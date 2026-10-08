@@ -90,22 +90,8 @@ mm.add('(max-width: 899px)', () => {
   return () => { triggers.forEach((t) => t.kill()); fill.kill(); };
 });
 
-/* ---------- sectors: list items swap the card's image slot ---------- */
+/* ---------- sectors: soft spotlight follows the pointer ---------- */
 document.querySelectorAll('.sector').forEach((card) => {
-  const slots = [...card.querySelectorAll('.sm-slot')];
-  const items = [...card.querySelectorAll('.sector-list li')];
-  const caption = card.querySelector('.sm-caption');
-  const show = (i) => {
-    slots.forEach((s, k) => s.classList.toggle('is-active', k === i));
-    items.forEach((li, k) => li.classList.toggle('is-active', k === i));
-    caption.textContent = items[i].textContent.trim();
-  };
-  items.forEach((li, i) => {
-    li.addEventListener('pointerenter', () => show(i));
-    li.addEventListener('focus', () => show(i));
-    li.addEventListener('click', () => show(i));
-  });
-  show(0);
   card.addEventListener('pointermove', (e) => {
     const r = card.getBoundingClientRect();
     card.style.setProperty('--mx', `${e.clientX - r.left}px`);
