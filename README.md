@@ -31,9 +31,10 @@ These placeholders are in the HTML:
 |---|---|
 | `index.html`, hero comment | An optional cover photo or short video |
 | `index.html`, Sectors | One photo per list item (an `<img>` inside each `.sm-slot`). Hovering a list item shows its photo. |
-| `index.html`, Featured projects and Gallery | Project photos (an `<img>` inside `.project-media` or `.g-item`), names and locations |
+| `index.html`, Featured projects | Two projects are live with looping videos (The Ibnii, Zazu). Add more cards by copying one; videos go in `public/media/projects/` (5:4 large card, 4:3 standard). |
+| `index.html`, Gallery | Vertical 9:16 looping videos in `public/media/gallery/`. The markup for one tile is in the comment above the gallery. |
 | `index.html`, Testimonials | 2–3 real client quotes or videos |
-| `technical.html`, Team | Key technicians, with roles, credentials and photos |
+| `technical.html`, Team | Hidden for now (`hidden` attribute on `#team`). Add key technicians, roles, credentials and photos, then un-hide it and restore its links. |
 
 ### Quote form → Google Sheet and email (free)
 The quote form can send each enquiry to a Google Sheet and email it to you, with no server or paid service:

@@ -306,6 +306,25 @@ function initContact() {
   });
 }
 
+/* ---------- lazy looping videos ---------- */
+// Videos load only when scrolled near, play while on screen and pause when off it.
+// Reduced-motion and data-saver visitors see the poster image instead.
+function initLazyVideos() {
+  const videos = document.querySelectorAll('video.lazy-video[data-src]');
+  if (!videos.length) return;
+  const saveData = navigator.connection?.saveData;
+  if (reduced || saveData || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) {
+        if (!v.src) { v.src = v.dataset.src; v.load(); }
+        v.play().catch(() => {});
+      } else if (v.src) v.pause();
+    });
+  }, { rootMargin: '200px 0px' });
+  videos.forEach((v) => io.observe(v));
+}
+
 /* ---------- live clock (hud) ---------- */
 function initClock() {
   const els = document.querySelectorAll('[data-clock]');
@@ -326,6 +345,7 @@ export function initCore() {
   initCounters();
   initTransitions();
   initContact();
+  initLazyVideos();
   initClock();
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }

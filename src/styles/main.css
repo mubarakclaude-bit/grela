@@ -372,8 +372,9 @@ main, .site-footer { position: relative; z-index: 1; }
 .project-media { position: relative; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); overflow: hidden; background: var(--green-800); color: rgba(212,196,138,.4); isolation: isolate; }
 .project-lg .project-media { aspect-ratio: 5 / 4; }
 .project-media .topo-art, .g-item .topo-art { position: absolute; inset: 0; transition: transform 1.4s var(--ease); }
-.project-media img, .g-item img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform 1.4s var(--ease); }
-.project:hover .project-media .topo-art, .project:hover .project-media img { transform: scale(1.06); }
+.project-media img, .g-item img, .project-media video, .g-item video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform 1.4s var(--ease); }
+.project:hover .project-media .topo-art, .project:hover .project-media img, .project:hover .project-media video { transform: scale(1.04); }
+.project-media video, .g-item video { background: var(--green-800); }
 .ph-note { position: absolute; left: 18px; bottom: 16px; z-index: 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(239,233,217,.6); }
 .project-info { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; flex-wrap: wrap; }
 .project-info h3 { font-size: clamp(24px, 2.2vw, 34px); }
@@ -388,9 +389,7 @@ main, .site-footer { position: relative; z-index: 1; }
 .gallery-rail.is-dragging { cursor: grabbing; }
 .gallery-rail.is-dragging .g-item { pointer-events: none; }
 .gallery-track { display: flex; gap: 16px; align-items: center; width: max-content; padding-block: 10px; }
-.g-item { position: relative; margin: 0; width: clamp(220px, 22vw, 320px); aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--green-800); color: rgba(212,196,138,.38); user-select: none; }
-.g-tall { aspect-ratio: 3 / 5; }
-.g-wide { width: clamp(320px, 34vw, 520px); aspect-ratio: 16 / 11; }
+.g-item { position: relative; margin: 0; width: clamp(190px, 17vw, 270px); aspect-ratio: 9 / 16; border-radius: var(--radius); overflow: hidden; background: var(--green-800); color: rgba(212,196,138,.38); user-select: none; }
 .g-item:hover .topo-art { transform: scale(1.05); }
 
 /* sustainability */
