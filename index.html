@@ -331,40 +331,30 @@
             <p class="eyebrow"><span class="idx">04</span> Featured projects</p>
             <h2 class="h2" data-split-reveal>Work in the field.</h2>
           </div>
-          <p class="lede" data-reveal>A selection from 30+ projects delivered across India and the Middle East.</p>
+          <p class="lede" data-reveal>A look at recent work from 30+ projects delivered across India and the Middle East.</p>
         </div>
 
         <!--
-          PROJECTS: replace each placeholder by adding an <img src="..." alt="..."> inside .project-media
-          (it sits above the contour artwork automatically) and updating the title / meta text.
+          PROJECTS: each card plays a short silent looping video (or use an <img> instead).
+          Video files live in public/media/projects/. Large card frame 5:4, standard card 4:3.
         -->
         <div class="project-grid">
-          <article class="project project-lg" data-reveal data-cursor="View">
-            <div class="project-media" data-topo="12"><span class="ph-note">Project photo</span></div>
+          <article class="project project-lg" data-reveal>
+            <div class="project-media">
+              <video class="lazy-video" muted loop playsinline preload="none" poster="/media/projects/the-ibnii.jpg" data-src="/media/projects/the-ibnii.mp4" aria-label="Sprinkler irrigation running across a landscaped slope at The Ibnii resort, Coorg"></video>
+            </div>
             <div class="project-info">
-              <h3>Project Name</h3>
-              <p class="project-meta"><span>Landscape</span><span>Resort</span><span>Location</span></p>
+              <h3>The Ibnii</h3>
+              <p class="project-meta"><span>Landscape</span><span>Resort</span><span>Coorg</span></p>
             </div>
           </article>
-          <article class="project" data-reveal data-cursor="View">
-            <div class="project-media" data-topo="29"><span class="ph-note">Project photo</span></div>
-            <div class="project-info">
-              <h3>Project Name</h3>
-              <p class="project-meta"><span>Agricultural</span><span>Plantation</span><span>Location</span></p>
+          <article class="project" data-reveal>
+            <div class="project-media">
+              <video class="lazy-video" muted loop playsinline preload="none" poster="/media/projects/zazu.jpg" data-src="/media/projects/zazu.mp4" aria-label="Pop-up sprinklers watering the lawn and stepping-stone path at Zazu, a residence in Calicut"></video>
             </div>
-          </article>
-          <article class="project" data-reveal data-cursor="View">
-            <div class="project-media" data-topo="53"><span class="ph-note">Project photo</span></div>
             <div class="project-info">
-              <h3>Project Name</h3>
-              <p class="project-meta"><span>Landscape</span><span>Corporate campus</span><span>Location</span></p>
-            </div>
-          </article>
-          <article class="project project-lg" data-reveal data-cursor="View">
-            <div class="project-media" data-topo="88"><span class="ph-note">Project photo</span></div>
-            <div class="project-info">
-              <h3>Project Name</h3>
-              <p class="project-meta"><span>Landscape</span><span>Villa</span><span>Location</span></p>
+              <h3>Zazu</h3>
+              <p class="project-meta"><span>Landscape</span><span>Residential</span><span>Calicut</span></p>
             </div>
           </article>
         </div>
@@ -377,15 +367,18 @@
           <p class="gallery-hint">Drag to explore ⟷</p>
         </div>
         <div class="gallery-rail" data-cursor="Drag">
+          <!--
+            GALLERY: vertical (9:16) silent looping videos. Each tile:
+            <figure class="g-item"><video class="lazy-video" muted loop playsinline preload="none"
+              poster="/media/gallery/gallery-1.jpg" data-src="/media/gallery/gallery-1.mp4" aria-label="..."></video></figure>
+          -->
           <div class="gallery-track">
-            <figure class="g-item" data-topo="101"><span class="ph-note">Gallery image</span></figure>
-            <figure class="g-item g-tall" data-topo="102"><span class="ph-note">Gallery image</span></figure>
-            <figure class="g-item" data-topo="103"><span class="ph-note">Gallery image</span></figure>
-            <figure class="g-item g-wide" data-topo="104"><span class="ph-note">Gallery image</span></figure>
-            <figure class="g-item g-tall" data-topo="105"><span class="ph-note">Gallery image</span></figure>
-            <figure class="g-item" data-topo="106"><span class="ph-note">Gallery image</span></figure>
-            <figure class="g-item g-wide" data-topo="107"><span class="ph-note">Gallery image</span></figure>
-            <figure class="g-item" data-topo="108"><span class="ph-note">Gallery image</span></figure>
+            <figure class="g-item" data-topo="101"><span class="ph-note">Gallery video 1</span></figure>
+            <figure class="g-item" data-topo="102"><span class="ph-note">Gallery video 2</span></figure>
+            <figure class="g-item" data-topo="103"><span class="ph-note">Gallery video 3</span></figure>
+            <figure class="g-item" data-topo="104"><span class="ph-note">Gallery video 4</span></figure>
+            <figure class="g-item" data-topo="105"><span class="ph-note">Gallery video 5</span></figure>
+            <figure class="g-item" data-topo="106"><span class="ph-note">Gallery video 6</span></figure>
           </div>
         </div>
       </div>
@@ -507,8 +500,9 @@
           <h2 class="h2" data-split-reveal>Tell us about your site.</h2>
           <p class="lede">Share a few details and our engineering team will come back to you to arrange a site visit.</p>
           <ul class="contact-list">
-            <li><span>Email</span><a data-contact="email"></a></li>
-            <li><span>Phone</span><a data-contact="phone"></a></li>
+            <li><span>Email</span><a data-contact="email" href="mailto:sales@grela.in">sales@grela.in</a></li>
+            <li><span>Phone</span><a data-contact="phone" href="tel:+919656649158">+91 96566 49158</a></li>
+            <li><span>Instagram</span><a href="https://www.instagram.com/grela.calicut/" target="_blank" rel="noopener">@grela.calicut ↗</a></li>
             <li><span>Regions</span><b>India · Middle East</b></li>
           </ul>
         </div>
@@ -526,9 +520,11 @@
           <div class="field"><input id="f-loc" name="location" placeholder=" " /><label for="f-loc">Project location</label></div>
           <div class="field"><input id="f-area" name="area" placeholder=" " /><label for="f-area">Approx. area (m² / acres)</label></div>
           <div class="field full"><textarea id="f-msg" name="message" rows="4" placeholder=" "></textarea><label for="f-msg">Project details</label></div>
+          <!-- spam trap: hidden from people, bots tend to fill it in -->
+          <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" tabindex="-1" autocomplete="off" /></div>
           <div class="form-foot full">
-            <button class="btn btn-gold" type="submit" data-magnetic="0.2">Send request <span class="btn-arrow">→</span></button>
-            <p class="form-note">Opens your email client with the details filled in.</p>
+            <button class="btn btn-gold" type="submit" data-magnetic="0.2"><span data-btn-label>Send request</span> <span class="btn-arrow">→</span></button>
+            <p class="form-note" data-form-status aria-live="polite">We usually reply within one working day.</p>
           </div>
         </form>
       </div>
@@ -547,6 +543,7 @@
         <span>© <span data-year></span> GRELA</span>
         <span>Landscape &amp; Agricultural Irrigation</span>
         <span>India · Middle East</span>
+        <a href="https://www.instagram.com/grela.calicut/" target="_blank" rel="noopener">Instagram ↗</a>
         <a href="#top">Back to top ↑</a>
       </div>
     </div>

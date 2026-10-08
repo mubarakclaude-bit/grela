@@ -9,7 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { logoSVG } from './logo.js';
 import { hydrateTopo } from './topo.js';
-import { CONTACT } from './config.js';
+import { CONTACT, FORM_ENDPOINT } from './config.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -261,10 +261,15 @@ function initContact() {
 
   const form = document.querySelector('#quote-form');
   if (!form) return;
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!form.reportValidity()) return;
-    const d = new FormData(form);
+  const status = form.querySelector('[data-form-status]');
+  const label = form.querySelector('[data-btn-label]');
+  const button = form.querySelector('button[type="submit"]');
+  const setState = (state, text) => {
+    form.dataset.state = state;
+    if (text) status.textContent = text;
+  };
+
+  const viaEmailApp = (d) => {
     const lines = [
       `Name: ${d.get('name')}`, `Company: ${d.get('company') || '-'}`, `Email: ${d.get('email')}`,
       `Phone: ${d.get('phone') || '-'}`, `Sector: ${d.get('sector')}`, `Project location: ${d.get('location') || '-'}`,
@@ -272,8 +277,52 @@ function initContact() {
     ];
     const subject = encodeURIComponent(`Quote request — ${d.get('sector')} — ${d.get('name')}`);
     window.location.href = `mailto:${CONTACT.email}?subject=${subject}&body=${encodeURIComponent(lines.join('\n'))}`;
-    form.classList.add('is-sent');
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (form.dataset.state === 'sending' || !form.reportValidity()) return;
+    const d = new FormData(form);
+    if (!FORM_ENDPOINT) { viaEmailApp(d); setState('sent', 'Your email app should now be open with the details filled in.'); return; }
+
+    d.append('page', location.href);
+    setState('sending', 'Sending…');
+    label.textContent = 'Sending…';
+    button.disabled = true;
+    try {
+      // FormData keeps this a "simple" request, so Google Apps Script accepts it without a CORS preflight
+      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: d });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.result !== 'ok') throw new Error(out.error || `HTTP ${res.status}`);
+      form.reset();
+      setState('sent', 'Thank you — your request has reached our team. We’ll be in touch shortly.');
+      label.textContent = 'Sent';
+    } catch (err) {
+      console.error('Quote form failed:', err);
+      setState('error', `Sorry, that didn’t go through. Please try again, or email us at ${CONTACT.email}.`);
+      label.textContent = 'Send request';
+      button.disabled = false;
+    }
   });
+}
+
+/* ---------- lazy looping videos ---------- */
+// Videos load only when scrolled near, play while on screen and pause when off it.
+// Reduced-motion and data-saver visitors see the poster image instead.
+function initLazyVideos() {
+  const videos = document.querySelectorAll('video.lazy-video[data-src]');
+  if (!videos.length) return;
+  const saveData = navigator.connection?.saveData;
+  if (reduced || saveData || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) {
+        if (!v.src) { v.src = v.dataset.src; v.load(); }
+        v.play().catch(() => {});
+      } else if (v.src) v.pause();
+    });
+  }, { rootMargin: '200px 0px' });
+  videos.forEach((v) => io.observe(v));
 }
 
 /* ---------- live clock (hud) ---------- */
@@ -296,6 +345,7 @@ export function initCore() {
   initCounters();
   initTransitions();
   initContact();
+  initLazyVideos();
   initClock();
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }

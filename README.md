@@ -29,14 +29,20 @@ These placeholders are in the HTML:
 
 | Where | What to add |
 |---|---|
-| `src/js/config.js` | The real email and phone number. Every contact link and the quote form use them. |
 | `index.html`, hero comment | An optional cover photo or short video |
 | `index.html`, Sectors | One photo per list item (an `<img>` inside each `.sm-slot`). Hovering a list item shows its photo. |
-| `index.html`, Featured projects and Gallery | Project photos (an `<img>` inside `.project-media` or `.g-item`), names and locations |
+| `index.html`, Featured projects | Two projects are live with looping videos (The Ibnii, Zazu). Add more cards by copying one; videos go in `public/media/projects/` (5:4 large card, 4:3 standard). |
+| `index.html`, Gallery | Vertical 9:16 looping videos in `public/media/gallery/`. The markup for one tile is in the comment above the gallery. |
 | `index.html`, Testimonials | 2–3 real client quotes or videos |
-| `technical.html`, Team | Key technicians, with roles, credentials and photos |
+| `technical.html`, Team | Hidden for now (`hidden` attribute on `#team`). Add key technicians, roles, credentials and photos, then un-hide it and restore its links. |
 
-The quote form opens the visitor's email client with the details already filled in. To collect submissions on a server instead, point the form at a form service such as Formspree or Netlify Forms in `initContact()` in `src/js/core.js`.
+### Quote form → Google Sheet and email (free)
+The quote form can send each enquiry to a Google Sheet and email it to you, with no server or paid service:
+
+1. Follow the setup steps at the top of `scripts/google-sheet-form.gs`. You create a Google Sheet, paste the script and deploy it as a web app.
+2. Paste the web app URL (it ends in `/exec`) into `FORM_ENDPOINT` in `src/js/config.js`, then commit and push.
+
+Until `FORM_ENDPOINT` is set, the form falls back to opening the visitor's email app with the details filled in.
 
 ## Map data
 `src/js/map-data.js` is generated from Natural Earth (via `world-atlas`). To regenerate it, run `node scripts/build-map.mjs`.
