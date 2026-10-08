@@ -16,14 +16,8 @@ import('./terrain.js').then(({ Terrain, webglAvailable }) => {
   });
 });
 
-/* ---------- print → PDF ---------- */
-document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => {
-  document.querySelectorAll('[data-reveal]').forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; });
-  window.print();
-}));
-
 /* ---------- TOC active state ---------- */
-const tocLinks = [...document.querySelectorAll('.toc a')];
+const tocLinks = [...document.querySelectorAll('.toc ol a')];
 tocLinks.forEach((a) => {
   const sec = document.querySelector(a.getAttribute('href'));
   if (!sec) return;

@@ -1,5 +1,15 @@
 import { initCore, gsap, ScrollTrigger, reduced, splitWords } from './core.js';
 
+// Gallery auto-scroll loops seamlessly over a second copy of the tiles. The copies are made
+// before initCore() so its lazy-video loader picks them up too.
+const galleryTrack = document.querySelector('.gallery-track');
+const galleryOriginals = galleryTrack ? [...galleryTrack.children] : [];
+galleryOriginals.forEach((tile) => {
+  const copy = tile.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  galleryTrack.append(copy);
+});
+
 initCore();
 
 /* ---------- terrain: oblique survey view → flat brand plan as the hero scrolls away ---------- */
@@ -22,7 +32,6 @@ function heroIntro() {
   const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
   if (reduced) return;
   tl.from('.hero-eyebrow', { y: 20, opacity: 0, duration: 1 })
-    .from('.hero-title .line > span', { yPercent: 110, duration: 1.4, stagger: 0.14 }, '-=0.7')
     .from('.hero-ctas > *', { y: 24, opacity: 0, duration: 1, stagger: 0.1 }, '-=0.9')
     .from('.hud-cell, .scroll-cue', { y: 16, opacity: 0, duration: 0.8, stagger: 0.06 }, '-=0.8');
 }
@@ -99,14 +108,27 @@ document.querySelectorAll('.sector').forEach((card) => {
   });
 });
 
-/* ---------- gallery: drag-to-scroll with inertia ---------- */
+/* ---------- gallery: gentle auto-scroll, plus drag / swipe ---------- */
 const rail = document.querySelector('.gallery-rail');
-if (rail) {
-  let down = false, startX = 0, startScroll = 0, v = 0, lastX = 0, raf = 0;
+if (rail && galleryOriginals.length) {
+  const SPEED = 38; // px per second
+  const loopWidth = () => galleryTrack.children[galleryOriginals.length].offsetLeft - galleryTrack.children[0].offsetLeft;
+  let pos = 0, hovering = false, down = false, inView = false, holdUntil = 0;
+  let startX = 0, startScroll = 0, v = 0, lastX = 0, raf = 0;
+  const hold = (ms) => { holdUntil = performance.now() + ms; };
+  const wrap = () => {
+    const w = loopWidth();
+    if (w <= 0) return;
+    if (rail.scrollLeft >= w) rail.scrollLeft -= w;
+    else if (rail.scrollLeft <= 0) rail.scrollLeft += w;
+    pos = rail.scrollLeft;
+  };
+
+  // mouse: drag with inertia
   const glide = () => {
     v *= 0.94;
-    rail.scrollLeft -= v;
-    if (Math.abs(v) > 0.3) raf = requestAnimationFrame(glide);
+    rail.scrollLeft -= v; wrap();
+    if (Math.abs(v) > 0.3) { hold(1500); raf = requestAnimationFrame(glide); }
   };
   rail.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse') return;
@@ -120,14 +142,27 @@ if (rail) {
     rail.scrollLeft = startScroll - (e.clientX - startX);
     v = e.clientX - lastX; lastX = e.clientX;
   });
-  const up = () => { if (!down) return; down = false; rail.classList.remove('is-dragging'); raf = requestAnimationFrame(glide); };
+  const up = () => { if (!down) return; down = false; rail.classList.remove('is-dragging'); hold(1500); raf = requestAnimationFrame(glide); };
   rail.addEventListener('pointerup', up);
   rail.addEventListener('pointercancel', up);
 
+  // pause while a mouse hovers, or while a finger is on it (and briefly after)
+  rail.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hovering = true; });
+  rail.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hovering = false; });
+  rail.addEventListener('touchstart', () => hold(60000), { passive: true });
+  rail.addEventListener('touchend', () => hold(2500), { passive: true });
+  rail.addEventListener('scroll', () => { if (Math.abs(rail.scrollLeft - pos) > 2) { wrap(); } }, { passive: true });
+
+  ScrollTrigger.create({ trigger: '.gallery', start: 'top bottom', end: 'bottom top', onToggle: (self) => { inView = self.isActive; } });
+
   if (!reduced) {
-    gsap.fromTo('.gallery-track', { x: 120 }, {
-      x: -120, ease: 'none',
-      scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true },
+    rail.scrollLeft = pos = 1;
+    gsap.ticker.add((time, deltaMs) => {
+      if (!inView || hovering || down || document.hidden || performance.now() < holdUntil) return;
+      pos += SPEED * Math.min(deltaMs, 50) / 1000;
+      const w = loopWidth();
+      if (w > 0 && pos >= w) pos -= w;
+      rail.scrollLeft = pos;
     });
   }
 }
