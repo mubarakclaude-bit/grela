@@ -364,6 +364,20 @@ main, .site-footer { position: relative; z-index: 1; }
 .sector-list li.is-active span { transform: translateX(8px); }
 .sector-list li.is-active::after { opacity: 1; transform: none; }
 
+/* Fit each card inside one screen: the photo area flexes, the title and list stay whole */
+@media (min-width: 900px) {
+  .sector { height: clamp(500px, calc(100svh - var(--header-h) - 48px), 760px); }
+  .sector-media { aspect-ratio: auto; flex: 1 1 0; min-height: 150px; }
+  .sector-body { padding: clamp(20px, 3.4vh, 40px) clamp(24px, 3.5vw, 44px) clamp(22px, 3.6vh, 44px); gap: clamp(12px, 2.2vh, 22px); }
+  .sector-tag { top: clamp(20px, 3.4vh, 40px); }
+  .sector h3 { font-size: clamp(34px, min(4.2vw, 7vh), 68px); }
+  .sector-list li { padding: clamp(8px, 1.5vh, 14px) 0; }
+}
+@media (max-width: 899px) {
+  .sector-media { max-height: 34svh; }
+  .sector h3 { font-size: clamp(34px, 9vw, 48px); }
+}
+
 /* projects */
 .projects { padding: clamp(100px, 14vw, 180px) 0 clamp(60px, 8vw, 100px); }
 .project-grid { display: grid; gap: clamp(16px, 2vw, 28px); }
