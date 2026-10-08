@@ -30,7 +30,6 @@ These placeholders are in the HTML:
 | Where | What to add |
 |---|---|
 | `index.html`, hero comment | An optional cover photo or short video |
-| `index.html`, Sectors | One photo per list item (an `<img>` inside each `.sm-slot`). Hovering a list item shows its photo. |
 | `index.html`, Featured projects | Two projects are live with looping videos (The Ibnii, Zazu). Add more cards by copying one; videos go in `public/media/projects/` (5:4 large card, 4:3 standard). |
 | `index.html`, Gallery | Vertical 9:16 looping videos in `public/media/gallery/`. The markup for one tile is in the comment above the gallery. |
 | `index.html`, Testimonials | 2–3 real client quotes or videos |

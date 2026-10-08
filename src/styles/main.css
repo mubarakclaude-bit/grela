@@ -323,25 +323,10 @@ main, .site-footer { position: relative; z-index: 1; }
 .topo-art { width: 100%; height: 100%; }
 .topo-art path { vector-effect: non-scaling-stroke; }
 
-/* image slot: one per list item; hovering an item swaps the picture */
+/* sector photo */
 .sector-media { position: relative; margin: 12px 12px 0; aspect-ratio: 16 / 10; border-radius: calc(var(--radius-lg) - 10px); overflow: hidden; background: var(--green-850); }
-.sm-slot { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.06); transition: opacity .8s var(--ease), transform 1.6s var(--ease); }
-.sm-slot.is-active { opacity: 1; transform: scale(1); }
-.sm-slot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
-.sector:hover .sm-slot.is-active { transform: scale(1.03); }
-.sm-ph {
-  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center;
-  background:
-    radial-gradient(120% 90% at 30% 20%, rgba(212,196,138,.10), transparent 60%),
-    linear-gradient(160deg, var(--green-700), var(--green-900));
-}
-.sm-ph::after { /* faint photo grain / horizon lines so it reads as an image frame */
-  content: ''; position: absolute; inset: 0;
-  background: repeating-linear-gradient(0deg, rgba(239,233,217,.025) 0 1px, transparent 1px 22px);
-}
-.sm-ph svg { width: 54px; height: 54px; fill: none; stroke: var(--gold); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .85; }
-.sm-ph-k { font-family: var(--f-display); font-size: clamp(20px, 2vw, 26px); color: var(--sand); letter-spacing: -.01em; }
-.sm-ph-s { font-family: var(--f-mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in srgb, var(--sand) 50%, transparent); }
+.sector-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; transition: transform 1.6s var(--ease); }
+.sector:hover .sector-media img { transform: scale(1.04); }
 .sm-crop { position: absolute; inset: 16px; z-index: 2; pointer-events: none;
   background:
     linear-gradient(var(--gold), var(--gold)) top left / 18px 1px, linear-gradient(var(--gold), var(--gold)) top left / 1px 18px,
@@ -351,18 +336,14 @@ main, .site-footer { position: relative; z-index: 1; }
   background-repeat: no-repeat; opacity: .55; transition: inset .6s var(--ease), opacity .6s;
 }
 .sector:hover .sm-crop { inset: 22px; opacity: .9; }
-.sm-caption { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); white-space: nowrap; opacity: 0; transition: opacity .4s; z-index: 2; font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 7px 12px; border-radius: 999px; background: rgba(24,36,27,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--sand); }
 .sector-body { position: relative; z-index: 2; padding: clamp(24px, 3vw, 40px) clamp(24px, 3.5vw, 44px) clamp(28px, 3.5vw, 44px); display: grid; gap: 22px; }
-.sector-media:has(.sm-slot.is-active img) .sm-caption { opacity: 1; }
 .sector-tag { position: absolute; top: clamp(24px, 3vw, 40px); right: clamp(24px, 3.5vw, 44px); font-family: var(--f-mono); font-size: 12px; width: 36px; height: 36px; border: 1px solid var(--gold); color: var(--gold); border-radius: 50%; display: grid; place-items: center; }
 .sector h3 { font-size: clamp(40px, 4.6vw, 72px); color: var(--gold); }
 .sector-list { display: grid; }
-.sector-list li { border-top: 1px solid rgba(212,196,138,.18); padding: 14px 0; cursor: pointer; transition: color .4s; outline-offset: 4px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
-.sector-list li::after { content: '→'; color: var(--gold); opacity: 0; transform: translateX(-10px); transition: .5s var(--ease); }
+.sector-list li { border-top: 1px solid rgba(212,196,138,.18); padding: 14px 0; transition: color .4s; display: flex; justify-content: space-between; align-items: center; font-size: 17px; }
 .sector-list li span { transition: transform .5s var(--ease); }
-.sector-list li.is-active { color: var(--gold); }
-.sector-list li.is-active span { transform: translateX(8px); }
-.sector-list li.is-active::after { opacity: 1; transform: none; }
+.sector-list li:hover { color: var(--gold); }
+.sector-list li:hover span { transform: translateX(8px); }
 
 /* Fit each card inside one screen: the photo area flexes, the title and list stay whole */
 @media (min-width: 900px) {
