@@ -9,7 +9,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { logoSVG } from './logo.js';
 import { hydrateTopo } from './topo.js';
-import { CONTACT, FORM_ENDPOINT } from './config.js';
+import { CONTACT, WEB3FORMS_KEY } from './config.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -283,17 +283,19 @@ function initContact() {
     e.preventDefault();
     if (form.dataset.state === 'sending' || !form.reportValidity()) return;
     const d = new FormData(form);
-    if (!FORM_ENDPOINT) { viaEmailApp(d); setState('sent', 'Your email app should now be open with the details filled in.'); return; }
+    if (!WEB3FORMS_KEY) { viaEmailApp(d); setState('sent', 'Your email app should now be open with the details filled in.'); return; }
 
+    d.append('access_key', WEB3FORMS_KEY);
+    d.append('subject', `New GRELA enquiry — ${d.get('sector')} — ${d.get('name')}`);
+    d.append('from_name', 'GRELA Website');
     d.append('page', location.href);
     setState('sending', 'Sending…');
     label.textContent = 'Sending…';
     button.disabled = true;
     try {
-      // FormData keeps this a "simple" request, so Google Apps Script accepts it without a CORS preflight
-      const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: d });
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: d });
       const out = await res.json().catch(() => ({}));
-      if (!res.ok || out.result !== 'ok') throw new Error(out.error || `HTTP ${res.status}`);
+      if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
       form.reset();
       setState('sent', 'Thank you — your request has reached our team. We’ll be in touch shortly.');
       label.textContent = 'Sent';

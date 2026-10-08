@@ -9,9 +9,8 @@ export const CONTACT = {
 };
 
 /*
- * Quote form destination. Paste the Google Apps Script "Web app" URL here
- * (see scripts/google-sheet-form.gs for the 5-minute setup). Each submission is then
- * saved as a row in your Google Sheet and emailed to you.
- * While this is empty, the form falls back to opening the visitor's email app.
+ * Quote form: Web3Forms (https://web3forms.com). Each submission is emailed to the
+ * address registered with this access key. The key is designed to be public.
+ * If it is ever cleared, the form falls back to opening the visitor's email app.
  */
-export const FORM_ENDPOINT = '';
+export const WEB3FORMS_KEY = 'e55d9ed3-42bb-4f75-b34a-dbef213e677f';

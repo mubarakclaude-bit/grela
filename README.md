@@ -36,13 +36,12 @@ These placeholders are in the HTML:
 | `index.html`, Testimonials | 2–3 real client quotes or videos |
 | `technical.html`, Team | Hidden for now (`hidden` attribute on `#team`). Add key technicians, roles, credentials and photos, then un-hide it and restore its links. |
 
-### Quote form → Google Sheet and email (free)
-The quote form can send each enquiry to a Google Sheet and email it to you, with no server or paid service:
+### Quote form → email via Web3Forms (free)
+The quote form posts to [Web3Forms](https://web3forms.com), which emails each enquiry to the address registered with the access key in `WEB3FORMS_KEY` (`src/js/config.js`). The free plan has a monthly submission limit. Check web3forms.com for the current number.
 
-1. Follow the setup steps at the top of `scripts/google-sheet-form.gs`. You create a Google Sheet, paste the script and deploy it as a web app.
-2. Paste the web app URL (it ends in `/exec`) into `FORM_ENDPOINT` in `src/js/config.js`, then commit and push.
-
-Until `FORM_ENDPOINT` is set, the form falls back to opening the visitor's email app with the details filled in.
+- Each email's subject reads "New GRELA enquiry — sector — name". Replying goes to the visitor's email address.
+- A hidden `botcheck` field filters out most spam bots.
+- If `WEB3FORMS_KEY` is cleared, the form falls back to opening the visitor's email app.
 
 ## Map data
 `src/js/map-data.js` is generated from Natural Earth (via `world-atlas`). To regenerate it, run `node scripts/build-map.mjs`.
