@@ -9,6 +9,12 @@ export default defineConfig({
         main: resolve(import.meta.dirname, 'index.html'),
         technical: resolve(import.meta.dirname, 'technical.html'),
       },
+      // Preserve side effects in @vercel/analytics
+      treeshake: {
+        moduleSideEffects: (id) => {
+          return id.includes('@vercel/analytics');
+        },
+      },
     },
   },
 });
