@@ -7,6 +7,7 @@ import '../styles/main.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { inject } from '@vercel/analytics';
 import { logoSVG } from './logo.js';
 import { hydrateTopo } from './topo.js';
 import { CONTACT, WEB3FORMS_KEY } from './config.js';
@@ -349,5 +350,7 @@ export function initCore() {
   initContact();
   initLazyVideos();
   initClock();
+  // Initialize Vercel Web Analytics
+  inject();
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }
