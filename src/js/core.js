@@ -296,6 +296,8 @@ function initContact() {
       const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { Accept: 'application/json' }, body: d });
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
+      // report the enquiry to Google Analytics as a lead (no personal details are sent)
+      window.gtag?.('event', 'generate_lead', { form: 'quote', sector: d.get('sector') });
       form.reset();
       setState('sent', 'Thank you — your request has reached our team. We’ll be in touch shortly.');
       label.textContent = 'Sent';
