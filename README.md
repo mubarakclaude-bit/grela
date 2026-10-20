@@ -42,5 +42,8 @@ The quote form posts to [Web3Forms](https://web3forms.com), which emails each en
 - A hidden `botcheck` field filters out most spam bots.
 - If `WEB3FORMS_KEY` is cleared, the form falls back to opening the visitor's email app.
 
+## Google Business Profile
+See [`docs/google-business-profile.md`](docs/google-business-profile.md) for how to set up the Google Business Profile and the weekly routine for running it.
+
 ## Map data
 `src/js/map-data.js` is generated from Natural Earth (via `world-atlas`). To regenerate it, run `node scripts/build-map.mjs`.
