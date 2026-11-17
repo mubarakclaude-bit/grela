@@ -6,6 +6,7 @@ export const CONTACT = {
   email: 'sales@grela.in',
   phone: '+91 96566 49158',
   instagram: 'https://www.instagram.com/grela.calicut/',
+  whatsapp: '919656649158', // digits only, used for https://wa.me/<number>
 };
 
 /*
