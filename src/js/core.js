@@ -297,7 +297,7 @@ function initContact() {
       const out = await res.json().catch(() => ({}));
       if (!res.ok || !out.success) throw new Error(out.message || `HTTP ${res.status}`);
       // report the enquiry to Google Analytics as a lead (no personal details are sent)
-      window.gtag?.('event', 'generate_lead', { form: 'quote', sector: d.get('sector') });
+      window.gtag?.('event', 'generate_lead', { form_name: 'quote_form', sector: d.get('sector') });
       form.reset();
       setState('sent', 'Thank you — your request has reached our team. We’ll be in touch shortly.');
       label.textContent = 'Sent';
@@ -307,6 +307,20 @@ function initContact() {
       label.textContent = 'Send request';
       button.disabled = false;
     }
+  });
+}
+
+/* ---------- contact click tracking (Google Analytics) ---------- */
+// Counts taps on phone, email and WhatsApp links as GA events. No personal data is sent.
+function initContactTracking() {
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || typeof window.gtag !== 'function') return;
+    const h = a.getAttribute('href');
+    const where = a.dataset.track || a.closest('section, footer, header')?.id || 'page';
+    if (h.startsWith('tel:')) window.gtag('event', 'phone_click', { link_location: where });
+    else if (h.startsWith('mailto:')) window.gtag('event', 'email_click', { link_location: where });
+    else if (h.includes('wa.me') || h.includes('whatsapp')) window.gtag('event', 'whatsapp_click', { link_location: where });
   });
 }
 
@@ -350,6 +364,7 @@ export function initCore() {
   initTransitions();
   initContact();
   initLazyVideos();
+  initContactTracking();
   initClock();
   window.addEventListener('load', () => ScrollTrigger.refresh());
 }

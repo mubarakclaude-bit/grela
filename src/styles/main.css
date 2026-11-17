@@ -490,6 +490,19 @@ main, .site-footer { position: relative; z-index: 1; }
 .footer-bottom a:hover { color: var(--green-800); }
 .site-footer .btn-ghost:hover { color: var(--green-900); }
 
+/* floating WhatsApp button */
+.wa-float {
+  position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 85;
+  display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px 0 14px; border-radius: 999px;
+  background: #1f8a4c; color: #fff; font-family: var(--f-display); font-size: 15px; font-weight: 500;
+  box-shadow: 0 10px 30px rgba(10, 18, 12, .35); transition: transform .4s var(--ease), background .3s;
+}
+.wa-float svg { width: 26px; height: 26px; flex: none; }
+.wa-float:hover { transform: translateY(-3px); background: #1a7a43; }
+.menu-open .wa-float { opacity: 0; pointer-events: none; }
+@media (max-width: 640px) { .wa-float { width: 54px; padding: 0; justify-content: center; } .wa-float span { display: none; } }
+@media print { .wa-float { display: none !important; } }
+
 /* =========================================================
    TECHNICAL PAGE
    ========================================================= */
