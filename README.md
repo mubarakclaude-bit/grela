@@ -42,5 +42,33 @@ The quote form posts to [Web3Forms](https://web3forms.com), which emails each en
 - A hidden `botcheck` field filters out most spam bots.
 - If `WEB3FORMS_KEY` is cleared, the form falls back to opening the visitor's email app.
 
+## Website dashboard (`/dashboard/`)
+A private, plain-language dashboard of the site's numbers at `https://www.grela.in/dashboard/`. To preview its layout with made-up numbers, open `/dashboard/?demo`.
+
+- **Data:** server functions in `api/dash/` read Google Analytics (including live visitors), Google Search Console, Bing Webmaster Tools and Microsoft Clarity.
+- **Sign-in:** `middleware.js` blocks every data request that lacks a valid sign-in cookie, which `api/login.js` sets after the right password.
+- **Caching:** Vercel reuses each answer for as long as its source's own data changes:
+
+| Source | Reused for |
+|---|---|
+| Visitors online now | 1 minute |
+| Google Analytics | 15 minutes |
+| Clarity | 3 hours (Clarity allows only 10 requests a day) |
+| Google and Bing search | 6 hours |
+
+Add these as environment variables in Vercel (Project → Settings → Environment Variables), then redeploy:
+
+| Variable | What it is |
+|---|---|
+| `DASHBOARD_PASSWORD` | The password for signing in to the dashboard |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | The JSON key of a Google Cloud service account, with the Google Analytics Data API and Search Console API enabled |
+| `GA4_PROPERTY_ID` | The numeric Google Analytics property ID. Add the service account as a **Viewer** in GA4. |
+| `GSC_SITE_URL` | Optional. Defaults to `sc-domain:grela.in`. Add the service account as a user in Search Console. |
+| `CLARITY_API_TOKEN` | Clarity → Settings → Data Export → API token |
+| `BING_API_KEY` | Bing Webmaster Tools → Settings → API access → API key |
+| `BING_SITE_URL` | Optional. Defaults to `https://www.grela.in/`. |
+
+A source without its keys shows "Not connected yet"; the rest of the dashboard still works.
+
 ## Map data
 `src/js/map-data.js` is generated from Natural Earth (via `world-atlas`). To regenerate it, run `node scripts/build-map.mjs`.
