@@ -8,6 +8,7 @@ export default defineConfig({
       input: {
         main: resolve(import.meta.dirname, 'index.html'),
         technical: resolve(import.meta.dirname, 'technical.html'),
+        dashboard: resolve(import.meta.dirname, 'dashboard/index.html'),
       },
     },
   },

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>GRELA Dashboard</title>
+  <meta name="theme-color" content="#263828" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <!-- sign in -->
+  <section class="login" id="login" hidden>
+    <form class="login-card" id="login-form">
+      <span class="brand" data-logo></span>
+      <h1>Website dashboard</h1>
+      <p>Enter the dashboard password to see how www.grela.in is doing.</p>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" autocomplete="current-password" required />
+      <button type="submit">Sign in</button>
+      <p class="login-error" id="login-error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- dashboard -->
+  <div class="app" id="app" hidden>
+    <header class="top">
+      <span class="brand" data-logo></span>
+      <div class="top-title">
+        <h1>How the website is doing</h1>
+        <p id="updated">Loading…</p>
+      </div>
+      <button class="ghost" id="logout" type="button">Sign out</button>
+    </header>
+    <p class="demo-note" id="demo-note" hidden>Sample data: these are made-up numbers to preview the layout. Your real numbers appear once you sign in.</p>
+
+    <main class="grid">
+      <section class="card live" data-source="analytics" aria-live="polite">
+        <h2><span class="dot"></span>Right now</h2>
+        <p class="hero"><b data-k="live.count">–</b> <span data-k="live.label">people on the website</span></p>
+        <p class="sub" data-k="live.where"></p>
+      </section>
+
+      <section class="card" data-source="analytics">
+        <h2>Visitors this week</h2>
+        <p class="hero"><b data-k="week.visitors">–</b></p>
+        <p class="delta" data-k="week.delta"></p>
+        <p class="sub" data-k="week.extra"></p>
+      </section>
+
+      <section class="card" data-source="analytics">
+        <h2>Enquiries, last 4 weeks</h2>
+        <p class="hero"><b data-k="leads.total">–</b></p>
+        <p class="delta" data-k="leads.delta"></p>
+        <p class="sub">Quote forms, WhatsApp, phone and email taps together</p>
+      </section>
+
+      <section class="card" data-source="search">
+        <h2>Seen on Google, last 4 weeks</h2>
+        <p class="hero"><b data-k="gsc.impressions">–</b> <span>times</span></p>
+        <p class="delta" data-k="gsc.delta"></p>
+        <p class="sub" data-k="gsc.clicks"></p>
+      </section>
+
+      <section class="card wide" data-source="analytics">
+        <div class="card-head">
+          <h2>Visitors per day, last 4 weeks</h2>
+          <button class="link" type="button" data-toggle-table="daily-table">Show as table</button>
+        </div>
+        <div class="chart" id="daily-chart" role="img"></div>
+        <div class="table-wrap" id="daily-table" hidden></div>
+      </section>
+
+      <section class="card half" data-source="analytics">
+        <h2>How people found the website</h2>
+        <p class="hint">Last 4 weeks, by visits</p>
+        <ul class="bars" id="sources"></ul>
+      </section>
+
+      <section class="card half" data-source="analytics">
+        <h2>Enquiries and contact taps</h2>
+        <p class="hint">Last 4 weeks, compared with the 4 weeks before</p>
+        <ul class="list" id="leads"></ul>
+      </section>
+
+      <section class="card half" data-source="analytics">
+        <h2>Where visitors are</h2>
+        <p class="hint">Last 4 weeks</p>
+        <ul class="list" id="places"></ul>
+        <h3>What they use</h3>
+        <ul class="bars" id="devices"></ul>
+      </section>
+
+      <section class="card half" data-source="analytics">
+        <h2>Most viewed pages</h2>
+        <p class="hint">Last 4 weeks</p>
+        <ul class="list" id="pages"></ul>
+      </section>
+
+      <section class="card wide" data-source="search">
+        <h2>Google search</h2>
+        <p class="hint" data-k="gsc.note">Last 4 weeks. Google's numbers arrive about 2–3 days late.</p>
+        <div class="stats">
+          <div><b data-k="gsc.s.impressions">–</b><span>times GRELA appeared in Google results</span></div>
+          <div><b data-k="gsc.s.clicks">–</b><span>visits to the website from Google</span></div>
+          <div><b data-k="gsc.s.position">–</b><span data-k="gsc.s.positionLabel">average position in results</span></div>
+        </div>
+        <h3>What people searched for</h3>
+        <div class="table-wrap" id="queries"></div>
+      </section>
+
+      <section class="card half" data-source="clarity">
+        <h2>How visitors use the website</h2>
+        <p class="hint">From Microsoft Clarity, last 3 days</p>
+        <ul class="list explain" id="clarity"></ul>
+        <a class="ext" href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Watch visit recordings in Clarity ↗</a>
+      </section>
+
+      <section class="card half" data-source="bing">
+        <h2>Bing search</h2>
+        <p class="hint">Last 4 weeks. Bing's numbers arrive about 1–2 days late.</p>
+        <div class="stats two">
+          <div><b data-k="bing.impressions">–</b><span>times seen in Bing results</span></div>
+          <div><b data-k="bing.clicks">–</b><span>visits from Bing</span></div>
+        </div>
+        <ul class="list" id="bing-queries"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Updates by itself: people online every minute, visitors every 15 minutes, Clarity every 3 hours, Google and Bing search every 6 hours.</p>
+    </footer>
+  </div>
+
+  <div class="tip" id="tip" role="tooltip" hidden></div>
+  <script type="module" src="/src/dashboard/main.js"></script>
+</body>
+</html>
