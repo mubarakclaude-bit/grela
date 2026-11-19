@@ -245,7 +245,11 @@ async function load(name, source, render) {
   }
 }
 function loadAll(only) {
-  endpoints.filter(([n]) => !only || only.includes(n)).forEach((e) => load(...e));
+  const jobs = endpoints.filter(([n]) => !only || only.includes(n)).map((e) => load(...e));
+  // if nothing could be loaded, say so instead of leaving "Loading…" on screen
+  Promise.allSettled(jobs).then(() => {
+    if (!DEMO && !lastLoaded) $('#updated').textContent = 'Nothing connected yet: add the platform keys in Vercel to see your numbers';
+  });
 }
 
 function showLogin() { $('#app').hidden = true; $('#login').hidden = false; $('#pw').focus(); }

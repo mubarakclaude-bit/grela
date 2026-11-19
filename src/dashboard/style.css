@@ -74,7 +74,8 @@ button { font: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .dot { animation: none; } }
 
 /* not connected / error states */
-.card.off > :not(h2):not(.state) { display: none !important; }
+.card.off > :not(h2):not(.state):not(.card-head) { display: none !important; }
+.card.off .card-head > :not(h2) { display: none !important; }
 .state { font-size: 14px; color: var(--ink-3); background: var(--bg); border-radius: 12px; padding: 12px 14px; }
 .state b { color: var(--ink-2); }
 
