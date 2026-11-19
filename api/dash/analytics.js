@@ -2,7 +2,7 @@
 import { json, notConnected, guard } from '../_lib/respond.js';
 import { googlePost } from '../_lib/google.js';
 
-const LEAD_EVENTS = ['generate_lead', 'whatsapp_click', 'phone_click', 'email_click', 'file_download'];
+const LEAD_EVENTS = ['generate_lead', 'whatsapp_click', 'phone_click', 'email_click', 'file_download', 'add_to_home'];
 const last28 = { startDate: '27daysAgo', endDate: 'today' };
 const prev28 = { startDate: '55daysAgo', endDate: '28daysAgo' };
 

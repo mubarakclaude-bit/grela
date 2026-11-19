@@ -50,6 +50,7 @@ const LEADS = [
   ['phone_click', 'Phone number taps'],
   ['email_click', 'Email taps'],
   ['file_download', 'Brochure downloads'],
+  ['add_to_home', 'Added to home screen'],
 ];
 
 /* ---------- small renderers ---------- */
@@ -304,7 +305,7 @@ const SAMPLE = {
     ],
     devices: [{ device: 'mobile', visitors: 402 }, { device: 'desktop', visitors: 121 }, { device: 'tablet', visitors: 9 }],
     pages: [{ path: '/', views: 1240 }, { path: '/technical.html', views: 268 }],
-    leads: { now: { generate_lead: 6, whatsapp_click: 14, phone_click: 5, email_click: 3, file_download: 11 }, before: { generate_lead: 4, whatsapp_click: 9, phone_click: 6, email_click: 2, file_download: 7 } },
+    leads: { now: { generate_lead: 6, whatsapp_click: 14, phone_click: 5, email_click: 3, file_download: 11, add_to_home: 4 }, before: { generate_lead: 4, whatsapp_click: 9, phone_click: 6, email_click: 2, file_download: 7, add_to_home: 1 } },
   },
   search: {
     now: { clicks: 58, impressions: 1460, ctr: 0.04, position: 14.2 }, before: { clicks: 31, impressions: 902, ctr: 0.034, position: 19.8 },
@@ -330,3 +331,55 @@ else {
     .then((r) => (r.status === 401 ? showLogin() : showApp()))
     .catch(() => showLogin());
 }
+
+/* ---------- phone alerts (Web Push) ---------- */
+// Needs the dashboard installed to the home screen on iPhone (iOS 16.4+); Android and computers work in the browser.
+const alertsBtn = $('#alerts'), alertsNote = $('#alerts-note');
+const urlB64 = (b64) => Uint8Array.from(atob((b64 + '='.repeat((4 - (b64.length % 4)) % 4)).replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const isStandalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+function alertsMessage(text, tone = '') { alertsNote.hidden = !text; alertsNote.textContent = text || ''; alertsNote.dataset.tone = tone; }
+
+async function setupAlerts() {
+  if (DEMO || !alertsBtn) return;
+  if (!('serviceWorker' in navigator)) return;
+  const reg = await navigator.serviceWorker.register('/dashboard/sw.js', { scope: '/dashboard/' }).catch(() => null);
+  if (!reg) return;
+  const key = await fetch('/api/dash/push-key', { credentials: 'same-origin' }).then((r) => r.json()).catch(() => null);
+  alertsBtn.hidden = false;
+  const supported = 'PushManager' in window && 'Notification' in window;
+  const sub = supported ? await reg.pushManager.getSubscription() : null;
+  const paint = () => {
+    alertsBtn.disabled = false;
+    if (sub?.endpoint && Notification.permission === 'granted') alertsBtn.textContent = 'Alerts on ✓';
+    else alertsBtn.textContent = 'Turn on phone alerts';
+  };
+  paint();
+  let current = sub;
+
+  alertsBtn.addEventListener('click', async () => {
+    try {
+      if (isIOS && !isStandalone) return alertsMessage('On iPhone: tap Share, then “Add to Home Screen”, open GRELA from your home screen, then tap this button again.', 'info');
+      if (!supported) return alertsMessage('This browser cannot show phone alerts. Try Chrome on Android, or Safari on iPhone with the dashboard added to the home screen.', 'warn');
+      if (!key?.ready) return alertsMessage('Alerts are not fully set up on the server yet (storage and push keys are needed in Vercel).', 'warn');
+      if (current) { // turn off
+        await fetch('/api/dash/push-subscribe', { method: 'DELETE', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: current.endpoint }) });
+        await current.unsubscribe(); current = null; paint(); return alertsMessage('Alerts are off on this device.');
+      }
+      alertsBtn.disabled = true;
+      const perm = await Notification.requestPermission();
+      if (perm !== 'granted') { paint(); return alertsMessage('Notifications are blocked. Allow them for this site in your browser or phone settings, then try again.', 'warn'); }
+      current = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64(key.publicKey) });
+      const res = await fetch('/api/dash/push-subscribe', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subscription: current.toJSON() }) });
+      if (!res.ok) throw new Error('Could not save this device.');
+      paint();
+      alertsMessage('Alerts are on. Sending a test message…');
+      await fetch('/api/dash/push-test', { method: 'POST', credentials: 'same-origin' });
+    } catch (err) {
+      paint(); alertsMessage(err.message || 'Something went wrong turning on alerts.', 'warn');
+    }
+  });
+}
+// start once the dashboard is visible (after sign-in)
+new MutationObserver((_, obs) => { if (!$('#app').hidden) { obs.disconnect(); setupAlerts(); } }).observe($('#app'), { attributes: true, attributeFilter: ['hidden'] });
+if (!$('#app').hidden) setupAlerts();

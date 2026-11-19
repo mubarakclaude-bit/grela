@@ -7,6 +7,11 @@
   <title>GRELA Dashboard</title>
   <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/dashboard/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="GRELA" />
 </head>
 <body>
   <!-- sign in -->
@@ -30,8 +35,10 @@
         <h1>How the website is doing</h1>
         <p id="updated">Loading…</p>
       </div>
+      <button class="ghost" id="alerts" type="button" hidden>Phone alerts</button>
       <button class="ghost" id="logout" type="button">Sign out</button>
     </header>
+    <p class="alerts-note" id="alerts-note" hidden></p>
     <p class="demo-note" id="demo-note" hidden>Sample data: these are made-up numbers to preview the layout. Your real numbers appear once you sign in.</p>
 
     <main>
