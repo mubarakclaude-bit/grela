@@ -345,7 +345,7 @@ async function setupAlerts() {
   if (!('serviceWorker' in navigator)) return;
   const reg = await navigator.serviceWorker.register('/dashboard/sw.js', { scope: '/dashboard/' }).catch(() => null);
   if (!reg) return;
-  const key = await fetch('/api/dash/push-key', { credentials: 'same-origin' }).then((r) => r.json()).catch(() => null);
+  const key = await fetch('/api/dash/push', { credentials: 'same-origin' }).then((r) => r.json()).catch(() => null);
   alertsBtn.hidden = false;
   const supported = 'PushManager' in window && 'Notification' in window;
   const sub = supported ? await reg.pushManager.getSubscription() : null;
@@ -363,18 +363,18 @@ async function setupAlerts() {
       if (!supported) return alertsMessage('This browser cannot show phone alerts. Try Chrome on Android, or Safari on iPhone with the dashboard added to the home screen.', 'warn');
       if (!key?.ready) return alertsMessage('Alerts are not fully set up on the server yet (storage and push keys are needed in Vercel).', 'warn');
       if (current) { // turn off
-        await fetch('/api/dash/push-subscribe', { method: 'DELETE', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: current.endpoint }) });
+        await fetch('/api/dash/push', { method: 'DELETE', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint: current.endpoint }) });
         await current.unsubscribe(); current = null; paint(); return alertsMessage('Alerts are off on this device.');
       }
       alertsBtn.disabled = true;
       const perm = await Notification.requestPermission();
       if (perm !== 'granted') { paint(); return alertsMessage('Notifications are blocked. Allow them for this site in your browser or phone settings, then try again.', 'warn'); }
       current = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64(key.publicKey) });
-      const res = await fetch('/api/dash/push-subscribe', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subscription: current.toJSON() }) });
+      const res = await fetch('/api/dash/push', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ subscription: current.toJSON() }) });
       if (!res.ok) throw new Error('Could not save this device.');
       paint();
       alertsMessage('Alerts are on. Sending a test message…');
-      await fetch('/api/dash/push-test', { method: 'POST', credentials: 'same-origin' });
+      await fetch('/api/dash/push', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action: 'test' }) });
     } catch (err) {
       paint(); alertsMessage(err.message || 'Something went wrong turning on alerts.', 'warn');
     }
