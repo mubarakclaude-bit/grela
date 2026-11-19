@@ -352,7 +352,7 @@ async function setupAlerts() {
   const paint = () => {
     alertsBtn.disabled = false;
     if (sub?.endpoint && Notification.permission === 'granted') alertsBtn.textContent = 'Alerts on ✓';
-    else alertsBtn.textContent = 'Turn on phone alerts';
+    else alertsBtn.textContent = 'Turn on alerts';
   };
   paint();
   let current = sub;
