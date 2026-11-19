@@ -119,8 +119,9 @@ export function GET(request) {
     }
 
     // send (skip on the very first run, which only records a baseline)
-    let result = { sent: 0, removed: 0, devices: 0 };
-    if (!first) for (const a of alerts) { const r = await sendToAll(a); result = { sent: result.sent + r.sent, removed: result.removed + r.removed, devices: r.devices }; }
+    const devices = Number(await cmd('HLEN', 'push:subs')) || 0; // real number of phones registered
+    let result = { sent: 0, removed: 0, devices };
+    if (!first) for (const a of alerts) { const r = await sendToAll(a); result = { sent: result.sent + r.sent, removed: result.removed + r.removed, devices: Math.max(0, devices - r.removed) }; }
     return json({ ok: true, firstRun: first, alerts: alerts.map((a) => a.title), ...result, notes });
   });
 }
