@@ -1,0 +1,22 @@
+# Checks the website's numbers every ~5 minutes and sends phone alerts when something goes up.
+# Needs the repository secret CRON_SECRET (same value as the CRON_SECRET variable in Vercel).
+name: Phone alerts
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: phone-alerts
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Ask the website to check for changes
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl --fail-with-body --silent --show-error --max-time 60 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            https://www.grela.in/api/cron/check

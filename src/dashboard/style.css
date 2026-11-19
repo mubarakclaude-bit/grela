@@ -128,3 +128,8 @@ th.n, td.n { text-align: right; padding-right: 0; padding-left: 10px; }
 .tip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: #fff; font-size: 13px; padding: 6px 10px; border-radius: 8px; transform: translate(-50%, calc(-100% - 10px)); white-space: nowrap; }
 
 .foot { margin-top: 36px; font-size: 13px; color: var(--ink-3); text-align: center; }
+
+/* phone alerts */
+.alerts-note { background: #eef6ef; color: #24502f; border: 1px solid #cfe5d5; border-radius: 10px; padding: 10px 14px; font-size: 14px; margin: 14px 0; }
+.alerts-note[data-tone="warn"] { background: #fff4ef; color: #8a3b24; border-color: #f2d3c8; }
+#alerts { border-color: #cfe5d5; color: var(--mark); font-weight: 600; }

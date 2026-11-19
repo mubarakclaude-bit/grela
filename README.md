@@ -70,5 +70,23 @@ Add these as environment variables in Vercel (Project → Settings → Environme
 
 A source without its keys shows "Not connected yet"; the rest of the dashboard still works.
 
+### Phone alerts (push notifications)
+The dashboard can be installed on a phone (Android: browser menu → Install app; iPhone: Share → Add to Home Screen) and sends a notification whenever a number goes up:
+
+- a quote enquiry, WhatsApp / phone / email tap or brochure download
+- someone adds the website to their home screen (`add_to_home` event, sent by `src/js/core.js`)
+- people arriving on the website (at most one alert per 30 minutes)
+- a rise in Google search, Bing search or Clarity numbers (checked every few hours, as their data is slow)
+
+How it works: `.github/workflows/notify.yml` calls `/api/cron/check` every 5 minutes. That function compares Google Analytics realtime data with what it last saw (kept in Redis) and sends web-push messages to every device that tapped **Turn on phone alerts** in the dashboard. The first run only records a baseline.
+
+One-time setup:
+1. In Vercel → Storage, add **Upstash Redis** (free) and connect it to this project. It adds the `KV_REST_API_*` variables by itself.
+2. Add these environment variables in Vercel, then redeploy: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (secret), `VAPID_SUBJECT` (e.g. `mailto:sales@grela.in`) and `CRON_SECRET` (any long random text).
+3. Add the same `CRON_SECRET` as a GitHub repository secret (Settings → Secrets and variables → Actions).
+4. Open the dashboard on the phone, tap **Turn on phone alerts**, allow notifications. A test message arrives straight away.
+
+On iPhone, alerts only work once the dashboard is added to the Home Screen (iOS 16.4 or newer).
+
 ## Map data
 `src/js/map-data.js` is generated from Natural Earth (via `world-atlas`). To regenerate it, run `node scripts/build-map.mjs`.

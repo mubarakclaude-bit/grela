@@ -322,6 +322,17 @@ function initContactTracking() {
     else if (h.startsWith('mailto:')) window.gtag('event', 'email_click', { link_location: where });
     else if (h.includes('wa.me') || h.includes('whatsapp')) window.gtag('event', 'whatsapp_click', { link_location: where });
   });
+
+  // "Added to home screen": Chrome/Android tells us when the site is installed; iPhones don't,
+  // so the first time the site is opened from a home-screen icon is counted instead (once per device).
+  const report = (method) => window.gtag?.('event', 'add_to_home', { method });
+  window.addEventListener('appinstalled', () => report('installed'));
+  const standalone = window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (standalone) {
+    try {
+      if (!localStorage.getItem('grela_home_screen')) { localStorage.setItem('grela_home_screen', '1'); report('first_open'); }
+    } catch { /* storage blocked: skip */ }
+  }
 }
 
 /* ---------- lazy looping videos ---------- */
