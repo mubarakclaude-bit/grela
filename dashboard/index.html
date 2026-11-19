@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>GRELA Dashboard</title>
-  <meta name="theme-color" content="#263828" />
+  <meta name="theme-color" content="#ffffff" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 </head>
 <body>
@@ -34,34 +34,40 @@
     </header>
     <p class="demo-note" id="demo-note" hidden>Sample data: these are made-up numbers to preview the layout. Your real numbers appear once you sign in.</p>
 
-    <main class="grid">
+    <main>
+    <section class="group">
+      <h2 class="group-title">At a glance</h2>
+      <p class="group-sub">The four numbers that matter most.</p>
+      <div class="grid">
       <section class="card live" data-source="analytics" aria-live="polite">
         <h2><span class="dot"></span>Right now</h2>
         <p class="hero"><b data-k="live.count">–</b> <span data-k="live.label">people on the website</span></p>
         <p class="sub" data-k="live.where"></p>
       </section>
-
       <section class="card" data-source="analytics">
         <h2>Visitors this week</h2>
         <p class="hero"><b data-k="week.visitors">–</b></p>
         <p class="delta" data-k="week.delta"></p>
         <p class="sub" data-k="week.extra"></p>
       </section>
-
       <section class="card" data-source="analytics">
         <h2>Enquiries, last 4 weeks</h2>
         <p class="hero"><b data-k="leads.total">–</b></p>
         <p class="delta" data-k="leads.delta"></p>
         <p class="sub">Quote forms, WhatsApp, phone and email taps together</p>
       </section>
-
       <section class="card" data-source="search">
         <h2>Seen on Google, last 4 weeks</h2>
         <p class="hero"><b data-k="gsc.impressions">–</b> <span>times</span></p>
         <p class="delta" data-k="gsc.delta"></p>
         <p class="sub" data-k="gsc.clicks"></p>
       </section>
-
+      </div>
+    </section>
+    <section class="group">
+      <h2 class="group-title">Visitors</h2>
+      <p class="group-sub">Who is visiting www.grela.in, and where they come from.</p>
+      <div class="grid">
       <section class="card wide" data-source="analytics">
         <div class="card-head">
           <h2>Visitors per day, last 4 weeks</h2>
@@ -70,33 +76,40 @@
         <div class="chart" id="daily-chart" role="img"></div>
         <div class="table-wrap" id="daily-table" hidden></div>
       </section>
-
       <section class="card half" data-source="analytics">
         <h2>How people found the website</h2>
         <p class="hint">Last 4 weeks, by visits</p>
         <ul class="bars" id="sources"></ul>
       </section>
-
-      <section class="card half" data-source="analytics">
-        <h2>Enquiries and contact taps</h2>
-        <p class="hint">Last 4 weeks, compared with the 4 weeks before</p>
-        <ul class="list" id="leads"></ul>
-      </section>
-
-      <section class="card half" data-source="analytics">
+      <section class="card wide" data-source="analytics">
         <h2>Where visitors are</h2>
         <p class="hint">Last 4 weeks</p>
         <ul class="list" id="places"></ul>
         <h3>What they use</h3>
         <ul class="bars" id="devices"></ul>
       </section>
-
-      <section class="card half" data-source="analytics">
+      <section class="card wide" data-source="analytics">
         <h2>Most viewed pages</h2>
         <p class="hint">Last 4 weeks</p>
         <ul class="list" id="pages"></ul>
       </section>
-
+      </div>
+    </section>
+    <section class="group">
+      <h2 class="group-title">Enquiries</h2>
+      <p class="group-sub">Quote forms, WhatsApp, phone and email taps, and brochure downloads.</p>
+      <div class="grid">
+      <section class="card wide" data-source="analytics">
+        <h2>Enquiries and contact taps</h2>
+        <p class="hint">Last 4 weeks, compared with the 4 weeks before</p>
+        <ul class="list" id="leads"></ul>
+      </section>
+      </div>
+    </section>
+    <section class="group">
+      <h2 class="group-title">Search engines</h2>
+      <p class="group-sub">How GRELA shows up when people search on Google and Bing.</p>
+      <div class="grid">
       <section class="card wide" data-source="search">
         <h2>Google search</h2>
         <p class="hint" data-k="gsc.note">Last 4 weeks. Google's numbers arrive about 2–3 days late.</p>
@@ -108,15 +121,7 @@
         <h3>What people searched for</h3>
         <div class="table-wrap" id="queries"></div>
       </section>
-
-      <section class="card half" data-source="clarity">
-        <h2>How visitors use the website</h2>
-        <p class="hint">From Microsoft Clarity, last 3 days</p>
-        <ul class="list explain" id="clarity"></ul>
-        <a class="ext" href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Watch visit recordings in Clarity ↗</a>
-      </section>
-
-      <section class="card half" data-source="bing">
+      <section class="card wide" data-source="bing">
         <h2>Bing search</h2>
         <p class="hint">Last 4 weeks. Bing's numbers arrive about 1–2 days late.</p>
         <div class="stats two">
@@ -125,6 +130,20 @@
         </div>
         <ul class="list" id="bing-queries"></ul>
       </section>
+      </div>
+    </section>
+    <section class="group">
+      <h2 class="group-title">How visitors use the website</h2>
+      <p class="group-sub">What people do once they arrive.</p>
+      <div class="grid">
+      <section class="card half" data-source="clarity">
+        <h2>How visitors use the website</h2>
+        <p class="hint">From Microsoft Clarity, last 3 days</p>
+        <ul class="list explain" id="clarity"></ul>
+        <a class="ext" href="https://clarity.microsoft.com/" target="_blank" rel="noopener">Watch visit recordings in Clarity ↗</a>
+      </section>
+      </div>
+    </section>
     </main>
 
     <footer class="foot">
