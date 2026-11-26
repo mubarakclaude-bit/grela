@@ -216,7 +216,7 @@ export class Terrain {
 
   loop() {
     requestAnimationFrame(this.loop);
-    if (!this.visible) return;
+    if (!this.visible || this.covered) return;
     const now = performance.now();
     const dt = Math.min((now - this.last) / 1000, 0.05);
     this.last = now;

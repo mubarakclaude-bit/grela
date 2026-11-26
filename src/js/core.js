@@ -336,22 +336,139 @@ function initContactTracking() {
 }
 
 /* ---------- lazy looping videos ---------- */
-// Videos load only when scrolled near, play while on screen and pause when off it.
-// Reduced-motion and data-saver visitors see the poster image instead.
+// Videos are fetched shortly before they scroll into view, play while on screen and pause
+// when off it. Refused autoplay is retried on the next tap, and failed or stuck downloads
+// are retried. Reduced-motion and data-saver visitors get a poster with play controls.
+const RETRIES = 2; // automatic retries before falling back to the poster
+const RETRY_COOLDOWN = 10000; // ms before scrolling back to a failed video tries again
+const STALL_LIMIT = 20000; // ms with nothing downloaded before a load counts as stuck
+
 function initLazyVideos() {
-  const videos = document.querySelectorAll('video.lazy-video[data-src]');
+  const videos = [...document.querySelectorAll('video.lazy-video[data-src]')];
   if (!videos.length) return;
-  const saveData = navigator.connection?.saveData;
-  if (reduced || saveData || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(({ target: v, isIntersecting }) => {
-      if (isIntersecting) {
-        if (!v.src) { v.src = v.dataset.src; v.load(); }
-        v.play().catch(() => {});
-      } else if (v.src) v.pause();
+  videos.forEach((v) => { v.muted = v.defaultMuted = v.playsInline = true; });
+
+  const connection = navigator.connection;
+  if (reduced || connection?.saveData || !('IntersectionObserver' in window)) {
+    // nothing downloads until the visitor presses play
+    videos.forEach((v) => { v.controls = true; v.preload = 'none'; v.src = v.dataset.src; });
+    return;
+  }
+
+  const state = new Map(videos.map((v) => [v, {
+    onScreen: false, nearPage: false, nearRail: true, blocked: false,
+    tries: 0, failedAt: 0, activity: 0, timer: 0,
+  }]));
+
+  const load = (v) => {
+    const s = state.get(v);
+    if (v.getAttribute('src') || (s.failedAt && Date.now() - s.failedAt < RETRY_COOLDOWN)) return;
+    if (s.failedAt) { s.failedAt = 0; s.tries = 0; }
+    s.activity = Date.now();
+    v.preload = 'auto';
+    v.src = v.dataset.src;
+  };
+
+  const play = (v) => {
+    const s = state.get(v);
+    load(v);
+    if (!v.getAttribute('src')) return;
+    v.play().then(() => { s.blocked = false; }).catch((err) => {
+      // e.g. iOS Low Power Mode: only a tap is allowed to start playback
+      if (err.name === 'NotAllowedError') s.blocked = true;
     });
-  }, { rootMargin: '200px 0px' });
-  videos.forEach((v) => io.observe(v));
+  };
+
+  const resume = () => videos.forEach((v) => {
+    if (!state.get(v).onScreen || !v.paused) return;
+    state.get(v).activity = Date.now();
+    play(v);
+  });
+
+  const fail = (v) => {
+    const s = state.get(v);
+    if (s.timer || !v.getAttribute('src')) return;
+    if (s.tries >= RETRIES) {
+      s.failedAt = Date.now();
+      v.removeAttribute('src');
+      v.load(); // brings the poster back
+      return;
+    }
+    s.tries += 1;
+    s.timer = setTimeout(() => {
+      s.timer = 0;
+      s.activity = Date.now();
+      v.load();
+      if (s.onScreen) play(v);
+    }, s.tries * 2000);
+  };
+
+  videos.forEach((v) => {
+    const s = state.get(v);
+    v.addEventListener('error', () => fail(v));
+    ['progress', 'loadeddata', 'canplay'].forEach((type) => v.addEventListener(type, () => { s.activity = Date.now(); }));
+    v.addEventListener('playing', () => { s.tries = 0; });
+  });
+
+  // a stuck download raises no error, so look for on-screen videos that have gone quiet
+  setInterval(() => {
+    if (document.hidden || navigator.onLine === false) return;
+    videos.forEach((v) => {
+      const s = state.get(v);
+      if (s.onScreen && !s.blocked && v.readyState < 3 && Date.now() - s.activity > STALL_LIMIT) fail(v);
+    });
+  }, 5000);
+
+  // these run inside a user gesture, which also lets refused videos start
+  const onGesture = () => {
+    videos.forEach((v) => { if (state.get(v).onScreen && state.get(v).failedAt) state.get(v).failedAt = 1; });
+    resume();
+  };
+  ['touchend', 'click', 'keydown'].forEach((type) => document.addEventListener(type, onGesture, { passive: true, capture: true }));
+  // phones pause video in the background; start again on return or when the network is back
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resume(); });
+  window.addEventListener('pageshow', resume);
+  window.addEventListener('online', () => { videos.forEach((v) => { if (state.get(v).failedAt) state.get(v).failedAt = 1; }); resume(); });
+
+  // on very slow connections, don't fetch far ahead of what is on screen
+  const slow = /2g|3g/.test(connection?.effectiveType || '');
+  const loadIfNear = (v) => { const s = state.get(v); if (s.nearPage && s.nearRail) load(v); };
+  const watch = (elements, options, onChange) => {
+    const io = new IntersectionObserver((entries) => entries.forEach(onChange), options);
+    elements.forEach((el) => io.observe(el));
+  };
+
+  // A page-level margin can't see past a sideways scroller's edge, so tiles in the gallery
+  // are also measured against their rail to fetch the next ones before they slide in.
+  const rails = new Map();
+  videos.forEach((v) => {
+    const rail = v.closest('.gallery-rail');
+    if (!rail) return;
+    state.get(v).nearRail = false;
+    if (!rails.has(rail)) rails.set(rail, []);
+    rails.get(rail).push(v);
+  });
+  rails.forEach((tiles, rail) => {
+    watch(tiles, { root: rail, rootMargin: slow ? '0px 40px' : '0px 300px' }, ({ target: v, isIntersecting }) => {
+      state.get(v).nearRail = isIntersecting;
+      loadIfNear(v);
+    });
+  });
+
+  const loadMargin = { rootMargin: slow ? '200px 0px' : '600px 0px' };
+  watch(videos.filter((v) => !v.closest('.gallery-rail')), loadMargin, ({ target: v, isIntersecting }) => {
+    state.get(v).nearPage = isIntersecting;
+    loadIfNear(v);
+  });
+  watch([...rails.keys()], loadMargin, ({ target: rail, isIntersecting }) => {
+    rails.get(rail).forEach((v) => { state.get(v).nearPage = isIntersecting; loadIfNear(v); });
+  });
+
+  watch(videos, { rootMargin: '100px 0px' }, ({ target: v, isIntersecting }) => {
+    const s = state.get(v);
+    s.onScreen = isIntersecting;
+    if (isIntersecting) { s.activity = Date.now(); play(v); } else if (!v.paused) v.pause();
+  });
 }
 
 /* ---------- live clock (hud) ---------- */
