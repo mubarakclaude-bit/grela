@@ -20,6 +20,15 @@ import('./terrain.js').then(({ Terrain, webglAvailable }) => {
   if (!canvas || !webglAvailable()) { document.documentElement.classList.add('no-webgl'); return; }
   terrain = new Terrain(canvas, { seed: 3.1 });
   canvas.classList.add('is-ready');
+  // The canvas sits behind the whole page. Stop drawing it while only solid sections are on
+  // screen, which leaves the GPU free for the videos in them.
+  const seeThrough = new Set();
+  const cover = new IntersectionObserver((entries) => {
+    entries.forEach(({ target, isIntersecting }) => seeThrough[isIntersecting ? 'add' : 'delete'](target));
+    terrain.covered = !seeThrough.size;
+  });
+  // keep in step with the sections whose CSS background lets the canvas show
+  document.querySelectorAll('.hero, .snapshot, .about, .sectors, .sustain').forEach((el) => cover.observe(el));
   ScrollTrigger.create({
     trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true,
     onUpdate: (self) => terrain.setView(self.progress),
@@ -131,7 +140,8 @@ if (rail && galleryOriginals.length) {
     if (Math.abs(v) > 0.3) { hold(1500); raf = requestAnimationFrame(glide); }
   };
   rail.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse') return;
+    // a video showing play controls (reduced motion / data saver) must receive its own clicks
+    if (e.pointerType !== 'mouse' || e.target.controls) return;
     down = true; startX = lastX = e.clientX; startScroll = rail.scrollLeft; v = 0;
     cancelAnimationFrame(raf);
     rail.setPointerCapture(e.pointerId);
